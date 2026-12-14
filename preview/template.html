@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevaze · an all-caps extended display family by Ethze</title>
+<meta name="description" content="Elevaze: a free, open-source all-caps extended display typeface by Ethze. 9 weights, italics, variable 100–900, Latin, Cyrillic and Greek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE  a type launch page: engineered, confident, quiet until it needs to be loud
+   IDEA   the font sells itself at full size; the measuring view proves how it was built
+   PICTURE a full-width ELEVAZE wordmark in Bold
+   COLOUR near-black ground, layered greys, one signal red (#ff0000) for action and live measurements
+   TYPE   Elevaze for display and specimens; Inter for labels and body copy
+   LAYOUT full width; hero, stats strip, weights, tester, measure, features, glyph map, download; one column on phones */
+__FONTFACES__
+:root{color-scheme:dark;--bg:#0c0c0c;--panel:#111111;--cell:#0f0f0f;--soft:#181818;--rule:#262626;--rule2:#363636;--mute:#7c7c7c;--ink:#e6e6e6;--disp:#9a9a9a;--slab:#8a8a8a;--accent:#ff0000;--metric:#5f5f5f;--pad:clamp(12px,1.5vw,24px)}
+body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;pointer-events:none;opacity:.09;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.r{color:var(--accent);font-style:normal}
+*{box-sizing:border-box;min-width:0}
+::selection{background:var(--accent);color:#000}
+::-moz-selection{background:var(--accent);color:#000}
+html{scroll-behavior:smooth;scroll-padding-top:120px;touch-action:manipulation}
+button,a,label,input{touch-action:manipulation}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:13.5px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;overflow-x:clip}
+a{color:inherit}
+.wrap{width:100%;padding:0 var(--pad)}
+/* nav: fixed, see-through, blurred */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:24px;height:56px;padding:0 var(--pad);background:rgba(12,12,12,.45);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.06)}
+.brand{font:700 15.5px/1 "DX",Inter,sans-serif;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent)}
+.nav .links{display:flex;gap:clamp(14px,2vw,28px);margin-left:auto;font:500 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.nav .links a{text-decoration:none;color:var(--mute);transition:color .15s}
+.nav .links a:hover{color:var(--ink)}
+.dlnav{position:absolute;left:50%;transform:translateX(-50%);font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);text-decoration:none;white-space:nowrap;transition:opacity .15s}
+.dlnav:hover{opacity:.75}
+@media(max-width:900px){.nav .links{display:none}.dlnav{position:static;transform:none;margin-left:auto}}
+code{font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:var(--soft);padding:2px 5px;border-radius:3px}
+button:focus-visible,input:focus-visible,.cell:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;font:600 12px/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:2px;border:1px solid var(--rule2);color:var(--ink);background:transparent;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.red{background:var(--accent);border-color:var(--accent);color:#000}
+.btn.red:hover{background:#d90000;border-color:#d90000}
+
+/* hero */
+.hero{padding-block:calc(56px + var(--pad)) clamp(32px,5vw,72px);border-bottom:1px solid var(--rule);position:relative;overflow:hidden}
+.mega{font-family:"DX",sans-serif;font-weight:700;color:var(--disp);font-size:10.2vw;line-height:.651;margin:0;padding-block:.02em 0;white-space:nowrap}
+.mega span{display:inline-block}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:32px;align-items:end;margin-top:clamp(28px,4vw,56px)}
+.lede{font-size:clamp(13.5px,1.27vw,17px);color:var(--mute);max-width:46ch;margin:0}
+.lede b{color:var(--ink);font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.wnow{font:500 12.5px/1 ui-monospace,Menlo,monospace;color:var(--mute);margin-top:18px;letter-spacing:.08em}
+.wnow b{color:var(--accent);font-weight:500}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) max-content;border-bottom:1px solid var(--rule)}
+.stats div{padding:26px 0 26px 22px;border-left:1px solid var(--rule)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;color:var(--disp);font:700 clamp(22px,2.46vw,41px)/1 "DX",Inter,sans-serif;white-space:nowrap}
+.stats b em{font-style:normal;color:var(--accent)}
+.stats span{font-size:11px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+
+/* section heads */
+.sec{padding-top:clamp(48px,7vw,104px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:28px}
+.head h2{font:700 clamp(25.5px,3.74vw,54.5px)/.95 "DX",Inter,sans-serif;margin:10px 0 0;color:var(--disp)}
+.head p{color:var(--mute);margin:0;max-width:52ch;justify-self:end}
+.num{font:500 10px/1 ui-monospace,Menlo,monospace;color:var(--accent);letter-spacing:.12em}
+
+/* weights showcase */
+.wshow{border-top:1px solid var(--rule)}
+.wshow div{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px;border-bottom:1px solid var(--rule);padding:6px 0}
+.wshow small{font:10px/1.3 ui-monospace,Menlo,monospace;color:var(--mute)}
+.wshow small b{display:block;color:var(--ink);font:500 12px Inter,sans-serif}
+.wshow span{font-family:"DX";color:var(--disp);font-size:clamp(22px,3.74vw,58px);line-height:1.1;white-space:nowrap;overflow:hidden}
+.wshow div:hover span{color:var(--accent)}
+
+/* control bar */
+.bar{position:sticky;top:56px;z-index:5;background:rgba(12,12,12,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin-top:28px}
+.weights{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:thin;align-items:center}
+.weights .sep{flex:none;width:1px;height:28px;background:var(--rule);margin:0 6px}
+.weights button{flex:none;font:500 11px/1 Inter,sans-serif;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:2px;padding:0 12px;height:42px;cursor:pointer}
+.weights button span{display:block;font-size:9.5px;color:var(--mute);margin-top:3px}
+.weights button:hover{border-color:var(--rule2)}
+.weights button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.weights button[aria-pressed=true] span{color:inherit;opacity:.7}
+.weights button.feat[aria-pressed=true]{background:var(--accent);color:#000}
+.weights button.feat[aria-pressed=true] span{color:#000}
+#title{font:600 11px/1 Inter,sans-serif;color:var(--mute);white-space:nowrap;margin-left:auto;padding-left:16px}
+#title b{color:var(--ink);font-weight:600}
+
+/* tester */
+.is-italic .cell .g,.is-italic #sample,.is-italic .water div{font-style:italic}
+.cell .g,#sample,.water div{font-feature-settings:var(--ot,normal)}
+.is-vf .cell .g,.is-vf #sample{font-family:"DXVF","DX",sans-serif}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets button{font:500 10px/1 Inter,sans-serif;padding:8px 12px;border:1px solid var(--rule2);background:transparent;color:var(--ink);border-radius:2px;cursor:pointer}
+.presets button:hover{border-color:var(--accent);color:var(--accent)}
+.top{padding-top:24px}
+.tester{display:flex;flex-direction:column;gap:12px}
+.tester label{font-size:11px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.tester input[type=text]{font:13.5px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--rule2);border-radius:2px;padding:10px 14px;width:100%;height:48px}
+@media(max-width:600px){.tester input[type=text]{font-size:16px}}
+.tester input[type=text]:focus{border-color:var(--accent);outline:0}
+.row{display:flex;align-items:center;gap:12px;font-size:11px;color:var(--mute)}
+.row label{width:7.5em;flex:none;text-transform:none!important;letter-spacing:0!important}
+.row input[type=range]{flex:1;accent-color:var(--accent);height:40px}
+.row output{width:4.5em;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sample{font-family:"DX";line-height:.92;overflow-wrap:anywhere;border:1px solid var(--rule);background:var(--panel);padding:20px;flex:1;min-height:170px}
+.water{display:grid;gap:2px}
+.water div{font-family:"DX";font-size:18.5px;white-space:nowrap;overflow:hidden;text-overflow:clip;display:flex;gap:14px;align-items:baseline}
+.water div small{font:10px ui-monospace,Menlo,monospace;color:var(--mute);width:6.5em;flex:none}
+
+/* measure */
+.ms{border:1px solid var(--rule);background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:min(calc(100vh - 56px - 2 * var(--pad)),1140px);min-height:560px;scroll-margin-top:calc(56px + var(--pad))}   /* fixed: switching glyphs never moves the page */
+.ms .stage{position:relative;border-right:1px solid var(--rule);display:flex;flex-direction:column;min-height:0}
+.ms svg{display:block;width:100%;flex:1;min-height:0;cursor:crosshair;color:var(--ink)}
+/* touch screens: no live ruler, the drawing scrolls with the page */
+@media(hover:none),(pointer:coarse){.ms svg{cursor:default}}
+.ms .hd{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--rule);font-size:10.5px}
+.ms .hd h3{margin:0 auto 0 0;font:600 12px Inter,sans-serif;white-space:nowrap}
+.ms .hd h3 #mname{color:var(--accent)}
+.ms .hd label{display:flex;gap:6px;align-items:center;color:var(--mute);cursor:pointer;min-height:32px}
+.ms .hd input{accent-color:var(--accent)}
+@media(max-width:600px){.ms .hd{display:flex;flex-wrap:wrap;gap:6px;padding:12px var(--pad)}.ms .hd h3{flex:0 0 100%;margin:0 0 4px}.ms .hd label{flex:1 1 auto;justify-content:center;gap:5px;min-height:36px;padding:0 4px;border:1px solid var(--rule2);font-size:9.5px;letter-spacing:.02em;white-space:nowrap}.ms .hd input{width:13px;height:13px;margin:0}}
+.mnav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);flex:none}
+.mnav button{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:clamp(64px,5.5vw,96px);padding:0 clamp(16px,1.8vw,28px);background:transparent;border:0;color:var(--ink);cursor:pointer;font:600 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.mnav button+button{border-left:1px solid var(--rule)}
+.mnav button .ar{font:700 clamp(24px,2.1vw,36px)/1 "DX",sans-serif;color:var(--accent)}
+.mnav button .ng{font:700 clamp(32px,2.8vw,52px)/1 "DX",sans-serif;color:var(--disp)}
+.mnav button:hover{background:var(--accent);color:#000}
+.mnav button:hover .ar,.mnav button:hover .ng{color:#000}
+.ms .hd button{font:inherit;font-size:12px;padding:0 12px;height:32px;border:1px solid var(--rule2);background:transparent;color:inherit;border-radius:2px;cursor:pointer}
+.ms .hd button:hover{border-color:var(--accent);color:var(--accent)}
+.ms .side{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ms .sidein{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding:clamp(16px,1.8vw,30px);font-size:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,1.6vh,22px) clamp(18px,2vw,34px);align-content:start}
+.ms .gh{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:end;padding-bottom:clamp(12px,1.6vh,20px);border-bottom:1px solid var(--rule)}
+.ms .gh .gl{font:700 clamp(64px,min(6.5vw,11vh),130px)/.8 "DX",sans-serif;color:var(--disp)}
+.ms .gh .gi{display:flex;flex-direction:column;gap:8px;font:500 10px/1.4 ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.08em}
+.ms .gh .gi b{font:700 clamp(15.5px,1.36vw,22px)/1.1 "DX",sans-serif;color:var(--ink);letter-spacing:0}
+.ms .gh .gi i{font-style:normal;color:var(--accent)}
+.ms .grp{min-width:0}
+.ms .hint{grid-column:1/-1}
+.ms .sidein h4{margin:0 0 8px;font:600 9.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.ms .sidein h4:first-child{margin-top:0}
+.ms table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ms td{padding:clamp(4px,.75vh,7px) 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ms td:last-child{text-align:right;color:var(--ink)}
+.ms td:first-child{color:var(--mute);padding-right:8px}
+.ms .ok{color:var(--ink)}.ms .warn{color:var(--accent)}
+.ms .hint{color:var(--mute);font-size:10px;line-height:1.5;margin:0}
+.ms .sidein h4.rh{margin-top:clamp(12px,1.6vh,20px)}
+.ms .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ms .chips span{font:500 11px/1 ui-monospace,Menlo,monospace;color:var(--ink);border:1px solid var(--rule2);padding:5px 7px;font-variant-numeric:tabular-nums}
+.ms .chips span i{font-style:normal;color:var(--mute);margin-left:4px}
+.ms .chips span.jn{color:var(--mute)}
+.ms .chips span.warn{color:var(--accent);border-color:var(--accent)}
+.ms .chips em{font-style:normal;color:var(--mute)}
+/* short screens (laptops): tighter info panel so it still fits without scrolling */
+@media(min-width:961px) and (max-height:820px){
+.ms .sidein{padding:14px 22px;gap:10px 26px;font-size:11.5px}
+.ms .gh{gap:16px;padding-bottom:10px}
+.ms .gh .gl{font-size:clamp(48px,7.5vh,64px)}
+.ms .gh .gi{gap:4px}
+.ms td{padding:3px 0}
+.ms .sidein h4{margin-bottom:4px}
+.ms .sidein h4.rh{margin-top:10px}
+.ms .chips{gap:4px}.ms .chips span{padding:3px 5px;font-size:10.5px}
+.ms .hint{font-size:9.5px;line-height:1.4}
+.mnav button{min-height:60px}
+}
+.ms svg text{font-family:Inter,sans-serif}
+
+/* features & scripts */
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.feat-card{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px 20px 22px;background:var(--cell)}
+.feat-card code{background:none;padding:0;color:var(--accent);font-size:10px}
+.feat-card p{margin:6px 0 14px;font-size:11px;color:var(--mute)}
+/* tip: optical left alignment at display sizes */
+.tip{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid var(--rule);border-top:0;background:var(--cell)}
+.tip .tx{padding:clamp(20px,2.4vw,40px);border-right:1px solid var(--rule)}
+.tip .tx code.k{color:var(--accent);font-size:10px;background:none;padding:0}
+.tip .tx h3{margin:10px 0 12px;font:700 clamp(15.5px,1.44vw,22px)/1.15 "DX",sans-serif;color:var(--ink)}
+.tip .tx p{margin:0 0 12px;color:var(--mute);font-size:12px;line-height:1.6}
+.tip .tx p b{color:var(--ink);font-weight:500}
+.tip pre{margin:16px 0 0;padding:14px 16px;border:1px solid var(--rule2);font:500 11px/1.6 ui-monospace,Menlo,monospace;color:var(--ink);overflow:auto}
+.tip pre i{font-style:normal;color:var(--accent)}
+.tip .demo{display:grid;grid-template-rows:1fr 1fr;min-width:0}
+.tip .trow{position:relative;padding:clamp(20px,2.4vw,40px);padding-left:calc(clamp(20px,2.4vw,40px) + 1px);overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+.tip .trow+.trow{border-top:1px solid var(--rule)}
+.tip .trow::before{content:"";position:absolute;top:0;bottom:0;left:clamp(20px,2.4vw,40px);width:1px;background:var(--accent)}
+.tip .trow .w{font:700 clamp(41px,5.44vw,105.5px)/.8 "DX",sans-serif;color:var(--disp);white-space:nowrap}
+.tip .trow .l{font:500 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tip .trow .l i{font-style:normal;color:var(--accent)}
+.tip .calc{border-collapse:collapse;margin:4px 0 10px;font:500 11px/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.tip .calc th{text-align:left;font-weight:500;color:var(--mute);padding:7px 14px 7px 0;letter-spacing:.06em;text-transform:uppercase;font-size:9.5px}
+.tip .calc td{padding:7px 14px;border-left:1px solid var(--rule);color:var(--ink);text-align:right}
+.tip .calc tr+tr td{color:var(--accent)}
+.tip .calc tr+tr th,.tip .calc tr+tr td{border-top:1px solid var(--rule)}
+.tip .tx p.u{font-size:10.5px;margin:0}
+/* how-to per app */
+.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid var(--rule);background:var(--cell)}
+.howto>div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:clamp(16px,1.8vw,28px);min-width:0}
+.howto code{display:block;color:var(--accent);font:500 10px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;background:none;padding:0;margin-bottom:10px}
+.howto p{margin:0;color:var(--mute);font-size:12px;line-height:1.6}
+.howto p b{color:var(--ink);font-weight:500}
+.howto pre{margin:0 0 10px;padding:10px 12px;border:1px solid var(--rule2);font:500 11px/1.6 ui-monospace,Menlo,monospace;color:var(--ink);overflow:auto}
+.howto pre i{font-style:normal;color:var(--accent)}
+@media(max-width:1100px){.howto{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.howto{grid-template-columns:minmax(0,1fr)}.tip .calc td{padding:7px 9px}}
+@media(max-width:960px){.tip{grid-template-columns:minmax(0,1fr)}.tip .tx{border-right:0;border-bottom:1px solid var(--rule)}}
+.feat-card .s{font-family:"DX";font-weight:700;font-size:clamp(24px,2.55vw,41px);line-height:1.1;white-space:nowrap;overflow:hidden}
+.scripts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.scripts div{padding:22px 22px 26px 0;border-right:1px solid var(--rule)}
+.scripts div+div{padding-left:22px}
+.scripts div:last-child{border-right:0}
+.scripts small{font:500 10px ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.1em}
+.scripts p{font-family:"DX";font-weight:700;font-size:clamp(18.5px,2.21vw,34px);line-height:1.15;margin:10px 0 0;overflow-wrap:anywhere}
+
+/* glyph map */
+#sections h2{font:600 11px/1.3 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:36px 0 10px;display:flex;gap:10px;align-items:baseline}
+#sections h2 span{font-weight:400;color:var(--mute);letter-spacing:0;text-transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.cell{background:var(--cell);height:116px;padding:6px 8px;position:relative;cursor:pointer;border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);color:var(--ink);text-align:left;font:inherit}
+.cell .c{font:300 13.5px/1 Inter,sans-serif;color:var(--mute);display:block}
+.cell .n{font:8.5px/1.4 ui-monospace,Menlo,monospace;color:var(--mute);display:block;font-variant-numeric:tabular-nums}
+.cell .g{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:"DX";font-size:30.5px;line-height:1}
+.cell:hover{background:var(--soft)}
+.cell:hover .g{color:var(--accent)}
+.cell[aria-current=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+
+/* download & footer */
+/* construction drawings */
+.cons{padding-block:clamp(40px,6vw,88px) 0}
+.cons svg{display:block;width:100%;height:auto;overflow:visible}
+.cons .cap{display:flex;justify-content:space-between;gap:16px;font:500 10px/1 ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.12em;margin-bottom:18px}
+.cons .cap b{color:var(--accent);font-weight:500}
+
+/* download: a control panel */
+.dl{margin-top:clamp(64px,9vw,140px);border-block:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.dl .draw{padding:clamp(28px,4vw,64px) var(--pad);border-right:1px solid var(--rule)}
+.dl .panel{padding:clamp(28px,4vw,64px) var(--pad);display:flex;flex-direction:column;gap:22px;justify-content:center}
+.dl table{width:100%;border-collapse:collapse;font:11px/1.4 ui-monospace,Menlo,monospace}
+.dl td{padding:9px 0;border-bottom:1px solid var(--rule);color:var(--mute);letter-spacing:.06em}
+.dl td:last-child{text-align:right;color:var(--ink)}
+.status{display:flex;align-items:center;gap:10px;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--ink)}
+.status i{width:9px;height:9px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent)}
+@media(prefers-reduced-motion:no-preference){.status i{animation:blink 1.4s steps(2,end) infinite}}
+@keyframes blink{50%{opacity:.2}}
+.dl .cta .btn{height:52px;padding:0 24px}
+footer{color:var(--mute);font-size:11px;padding:28px var(--pad) 40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--rule)}
+footer b{color:var(--ink);font-weight:500}
+
+@media(max-width:1100px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.ms .sidein{grid-template-columns:minmax(0,1fr)}.dl{grid-template-columns:minmax(0,1fr)}.dl .draw{border-right:0;border-bottom:1px solid var(--rule)}.ms{grid-template-columns:minmax(0,1fr);height:auto}.ms .stage{border-right:0;border-bottom:1px solid var(--rule)}.ms svg{flex:none;height:calc((100vw - 2 * var(--pad)) * 1.15)}.ms .sidein{overflow:visible}.ms .side{display:contents}.ms .stage{order:1}.mnav{order:2;border-bottom:1px solid var(--rule)}.ms .sidein{order:3}.mnav button{min-height:88px;padding:0 16px}.mnav button .ng{font-size:37.5px}.mnav button .ar{font-size:25.5px}.top{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}.head p{justify-self:start}.hero-row,.dl{grid-template-columns:minmax(0,1fr)}.scripts{grid-template-columns:minmax(0,1fr)}.scripts div,.scripts div+div{padding:20px 0;border-right:0;border-bottom:1px solid var(--rule)}}
+@media(max-width:700px){.wshow span{font-size:4.59vw}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-left:0;padding-left:0;border-bottom:1px solid var(--rule)}.wshow div{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:600px){
+.feat-card{padding:14px 14px 16px}.feat-card p{margin:4px 0 10px;font-size:10px}.feat-card .s{font-size:clamp(14.5px,4.76vw,22px)}
+.ms svg{height:calc((100vw - 2 * var(--pad)) * .92)}
+.ms .gh{grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding-bottom:18px}
+.ms .gh .gl{font-size:clamp(54.5px,17vw,81.5px)}
+.ms .gh .gi{gap:6px;font-size:9px;letter-spacing:.06em}
+.ms .gh .gi b{font-size:clamp(12px,3.74vw,15.5px)}
+.ms .sidein{padding:18px var(--pad) 22px;gap:22px}
+.tip .trow .l{font-size:8.5px;letter-spacing:.08em}
+}
+@media(max-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.cell{height:96px}.cell .g{font-size:24px}.water div{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">ELEVAZE<span>.</span></a>
+  <a class="dlnav" href="#download">Download font</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#weights-show">Weights</a><a href="#tester">Tester</a><a href="#measure">Rules</a><a href="#features">Features</a><a href="#glyphs">Glyphs</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="wrap hero">
+    <h1 class="mega" id="mega"><span>ELEVAZE</span></h1>
+    <div class="hero-row">
+      <p class="lede"><b>An all-caps extended display family by Ethze.</b> Nine weights with italics and a variable axis from 100 to 900. Every weight shares one width, so you can change weight without reflowing a layout.</p>
+      <div>
+        <div class="cta"><a class="btn red" href="#download">Download free</a><a class="btn" href="#tester">Try it</a></div>
+        <div class="wnow" aria-hidden="true">ELEVAZE <b>BOLD</b> · WGHT 700</div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap stats" aria-label="Family at a glance">
+    <div><b>18</b><span>Static styles</span></div>
+    <div><b>2</b><span>Variable fonts</span></div>
+    <div><b>__COUNT__</b><span>Characters</span></div>
+    <div><b>3</b><span>Scripts</span></div>
+    <div><b>100<em>–</em>900</b><span>Weight axis</span></div>
+  </section>
+
+  <section class="wrap sec" id="weights-show">
+    <div class="head"><div><span class="num">01 / WEIGHTS</span><h2>Nine weights<i class="r">.</i><br>One width<i class="r">.</i></h2></div><p>From a hairline Thin to a dense Black, with a matching 10° italic for each. Lines set in any weight take the same space, so you can change weight without reflowing a layout.</p></div>
+    <div class="wshow" id="wshow"></div>
+  </section>
+
+  <section class="sec" id="tester">
+    <div class="wrap head"><div><span class="num">02 / TESTER</span><h2>Type something<i class="r">.</i></h2></div><p>Pick a weight, italic or an OpenType feature in the bar, then type.</p></div>
+    <div class="bar"><div class="wrap"><nav class="weights" id="weights" aria-label="Weight and style"></nav></div></div>
+    <div class="wrap top">
+      <div class="tester">
+        <label for="txt">Your text</label>
+        <input type="text" id="txt" value="ELEVATE THE HAZE 2026">
+        <div class="presets" id="presets">
+          <button type="button" data-p="ELEVATE THE HAZE 2026" data-ot="">Default</button>
+          <button type="button" data-p="01:11.11  /  08:88.88  /  12:34.56" data-ot="tnum">Stopwatch (tnum)</button>
+          <button type="button" data-p="0O2026 · 3/8 · 15/32 · 99/100 · 1a 2o · CO₂ · 10⁶" data-ot="zero,frac,ordn">OpenType pack</button>
+          <button type="button" data-p="İSTANBUL · ŁÓDŹ · PRAHA · BUCUREȘTI · ČĎĚŇŘŤŮ" data-ot="">Europe &amp; Turkish</button>
+          <button type="button" data-p="TIẾNG VIỆT · ẮẰẲẴ · ẤẦẨẪ · ƠƯĐ · PHỞ HÀ NỘI" data-ot="">Vietnamese</button>
+          <button type="button" data-p="ΑΘΗΝΑ · ΘΕΣΣΑΛΟΝΙΚΗ · ΕΛΛΑΔΑ · ΚΟΣΜΟΣ · ΩΜΕΓΑ" data-ot="">Greek</button>
+          <button type="button" data-p="МОСКВА · КИЇВ · БЕОГРАД · СОФИЯ · СКОРОСТЬ · ДВИЖЕНИЕ" data-ot="">Cyrillic</button>
+        </div>
+        <div class="row"><label for="sz">Size</label><input type="range" id="sz" min="16" max="160" value="64"><output id="szo">64 px</output></div>
+        <div class="row"><label for="lh">Line height</label><input type="range" id="lh" min="0.8" max="1.6" step="0.02" value="0.92"><output id="lho">0.92</output></div>
+        <div class="row"><label for="vf">Variable wght</label><input type="range" id="vf" min="100" max="900" step="1" value="700"><output id="vfo">700</output></div>
+        <div class="row"><span id="title"></span></div>
+        <div class="sample" id="sample"></div>
+        <div class="water" id="water"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="measure">
+    <div class="head"><div><span class="num">03 / BUILT BY RULES</span><h2>Measured<i class="r">,</i> not drawn<i class="r">.</i></h2></div><p>Elevaze is generated from code: stems, bars and corner radii come from one set of rules per weight. Inspect any glyph on its grid, with its points, its corner radii and a live ruler. On a desktop, hover to measure and click to pin.</p></div>
+    <div class="ms" id="ms" aria-label="Measure">
+      <div class="stage">
+        <div class="hd">
+          <h3>Measure · <span id="mname">A</span> <span id="mw" style="color:var(--mute);font-weight:400"></span></h3>
+          <label><input type="checkbox" data-t="grid" checked> Grid</label>
+          <label><input type="checkbox" data-t="metrics" checked> Metrics</label>
+          <label><input type="checkbox" data-t="pts" checked> Points</label>
+          <label><input type="checkbox" data-t="corners" checked> Radii</label>
+          <label><input type="checkbox" data-t="ruler" checked> Ruler</label>
+        </div>
+        <svg id="msvg" role="img" aria-label="Glyph on a measuring grid"></svg>
+      </div>
+      <div class="side"><div class="sidein" id="mside"></div>
+        <div class="mnav"><button type="button" id="mprev" aria-label="Previous glyph"><span class="ar">←</span><span>Prev</span><span class="ng" id="mprevG"></span></button><button type="button" id="mnext" aria-label="Next glyph"><span class="ng" id="mnextG"></span><span>Next</span><span class="ar">→</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="features">
+    <div class="head"><div><span class="num">04 / FEATURES</span><h2>Built for data <i class="r">&amp;</i> display<i class="r">.</i></h2></div><p>Tabular figures for timers and tables, true fractions, superiors and inferiors, ordinals, a slashed or dotted zero, and a full set of arrows.</p></div>
+    <div class="feats">
+      <div class="feat-card"><code>tnum</code><p>Tabular figures</p><div class="s" style="font-feature-settings:'tnum'">01:11.11</div></div>
+      <div class="feat-card"><code>zero</code><p>Slashed zero</p><div class="s" style="font-feature-settings:'zero'">0O 2026</div></div>
+      <div class="feat-card"><code>ss01</code><p>Dotted zero</p><div class="s" style="font-feature-settings:'ss01'">0O 1000</div></div>
+      <div class="feat-card"><code>frac</code><p>Fractions</p><div class="s" style="font-feature-settings:'frac'">3/8 15/32</div></div>
+      <div class="feat-card"><code>sups</code><p>Superiors</p><div class="s" style="font-feature-settings:'sups'">M2 X3</div></div>
+      <div class="feat-card"><code>subs</code><p>Inferiors</p><div class="s" style="font-feature-settings:'subs'">CO2 H2O</div></div>
+      <div class="feat-card"><code>ordn</code><p>Ordinals</p><div class="s" style="font-feature-settings:'ordn'">1a 2o</div></div>
+      <div class="feat-card"><code>arrows</code><p>Arrows and symbols</p><div class="s">← ↑ → ↗ ✓</div></div>
+    </div>
+    <div class="tip">
+      <div class="tx">
+        <code class="k">TIP · OPTICAL ALIGNMENT</code>
+        <h3>Line up the ink, not the box.</h3>
+        <p>Every letter carries a little space on each side, its side bearing, so letters never touch. At text sizes you never see it. At display sizes it shows: a headline set flush left starts slightly inside the margin.</p>
+        <p>The fix is the same in every app: <b>move the text left by its font size × 0.05</b> for straight-sided capitals like E, H and L, or × 0.03 for round and diagonal ones like O and A.</p>
+        <table class="calc">
+          <tr><th>Font size</th><td>48</td><td>100</td><td>200</td><td>400</td></tr>
+          <tr><th>Move left</th><td>2.4</td><td>5</td><td>10</td><td>20</td></tr>
+        </table>
+        <p class="u">Same unit as the font size: pt in print apps, px on screens and in video.</p>
+      </div>
+      <div class="demo">
+        <div class="trow"><span class="w">ELEVAZE</span><span class="l">As set · starts <i>inside</i></span></div>
+        <div class="trow"><span class="w" style="margin-left:-0.05em">ELEVAZE</span><span class="l">Moved left 0.05 × size · <i>on the margin</i></span></div>
+      </div>
+    </div>
+    <div class="howto">
+      <div><code>Web · CSS</code><pre>.headline {
+  font-family: "Elevaze";
+  margin-left: <i>-0.05em</i>;
+}</pre><p>em follows the font size, so one rule works at every size.</p></div>
+      <div><code>Illustrator</code><p>Align panel → options → <b>Align To: Glyph Bounds</b>. Text then aligns by its ink, with no maths. For a finished logo: Type → <b>Create Outlines</b>.</p></div>
+      <div><code>Figma</code><p>Subtract size × 0.05 from the text layer’s <b>X</b>. For a finished headline or logo: <b>Flatten</b> (Ctrl/Cmd + E) and align the shape.</p></div>
+      <div><code>Photoshop</code><p>Move the type layer left by size × 0.05 with the Move tool (arrow keys nudge 1 px, Shift + arrow 10 px). Or Type → <b>Convert to Shape</b> and align the shape.</p></div>
+      <div><code>InDesign</code><p>Move the text frame left by size × 0.05 (X in the Control panel). For headlines: Type → <b>Create Outlines</b> and align the shapes.</p></div>
+      <div><code>Affinity · Sketch</code><p>Move the text left by size × 0.05. Or turn it into shapes: <b>Convert to Curves</b> in Affinity, <b>Convert to Outlines</b> in Sketch.</p></div>
+      <div><code>Canva · PowerPoint · Keynote · Slides</code><p>Drag or nudge the text box left by size × 0.05 (at 100 pt, about 5 pt), using the guides or the position fields.</p></div>
+      <div><code>Premiere · After Effects · Resolve · Final Cut</code><p>Lower the title’s <b>Position X</b> by size × 0.05 px. In After Effects you can also use <b>Create Shapes from Text</b> and align the shapes.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="glyphs">
+    <div class="head"><div><span class="num">05 / GLYPHS</span><h2>Every character<i class="r">.</i></h2></div><p>The full character set, Latin, Cyrillic and Greek. Lowercase letters show as capitals. Click a glyph to measure it.</p></div>
+    <div id="sections"></div>
+  </section>
+
+  <section class="dl" id="download">
+    <div class="draw">
+      <div class="cons" style="padding:0"><div class="cap"><span>FIG. 01 · <b>FREE</b> · SIL OFL 1.1</span><span>05 / DOWNLOAD</span></div>
+      <svg id="consFree" role="img" aria-label="The word FREE drawn as outlines"></svg></div>
+    </div>
+    <div class="panel">
+      <div class="status"><i></i>PACKAGE READY</div>
+      <table>
+        <tr><td>PACKAGE</td><td>ELEVAZE __VERSION__</td></tr>
+        <tr><td>LICENSE</td><td>SIL OFL 1.1 · FREE FOR COMMERCIAL USE</td></tr>
+        <tr><td>STATIC</td><td>18 TTF + 18 WOFF2</td></tr>
+        <tr><td>VARIABLE</td><td>2 · WGHT 100–900</td></tr>
+        <tr><td>SCRIPTS</td><td>LATIN · CYRILLIC · GREEK</td></tr>
+        <tr><td>BY</td><td>ETHZE · ELEVATE THE HAZE</td></tr>
+      </table>
+      <div class="cta"><a class="btn red" href="https://github.com/ethze/elevaze/releases/download/v__VERSION__/Elevaze-__VERSION__.zip">Download .zip</a><a class="btn" href="https://github.com/ethze/elevaze">GitHub</a></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span><b>Elevaze</b> by <b>Ethze</b> · Elevate The Haze</span>
+  <span>Derived from Michroma, © 2011 The Michroma Project Authors · SIL Open Font License 1.1</span>
+</footer>
+<script>
+if (/[?&]debug=1/.test(location.search)) {
+  var dbg = function (m) {
+    var b = document.getElementById("dbg");
+    if (!b) { b = document.createElement("pre"); b.id = "dbg"; b.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:999;max-height:45vh;overflow:auto;margin:0;padding:10px;background:#ff0000;color:#000;font:12px/1.4 monospace;white-space:pre-wrap"; document.body.appendChild(b); }
+    b.textContent += m + "\n";
+  };
+  window.addEventListener("error", function (e) { if (e.target && e.target.src) return dbg("FAILED TO LOAD " + e.target.src.split("/").pop()); dbg("ERROR " + e.message + " (" + (e.filename || "").split("/").pop() + ":" + e.lineno + ":" + e.colno + ")"); }, true);
+  window.addEventListener("unhandledrejection", function (e) { dbg("PROMISE " + (e.reason && (e.reason.message || e.reason))); });
+  window.addEventListener("load", function () { setTimeout(function () { dbg("OK loaded · measure data: " + (window.MEASURE ? "yes" : "MISSING") + " · " + navigator.userAgent); }, 1500); });
+}
+</script>
+<script src="measure.js?v=__MEASURE_VER__"></script>
+<script>
+const FAMILY = "Elevaze";
+const W = [[100,"Thin"],[200,"ExtraLight"],[300,"Light"],[400,"Regular"],[500,"Medium"],[600,"SemiBold"],[700,"Bold"],[800,"ExtraBold"],[900,"Black"]];
+const SECTIONS = __SECTIONS__;
+const NAMES = __NAMES__;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hex = cp => "U+" + cp.toString(16).toUpperCase().padStart(4, "0");
+let weight = 700, current = 65, isItalic = false, isVF = false;
+const otState = {tnum: false, zero: false, ss01: false, frac: false, ordn: false, sups: false, subs: false};
+const nearestWName = w => W.reduce((best, x) => Math.abs(x[0] - w) < Math.abs(best[0] - w) ? x : best, W[3])[1];
+
+$("weights").innerHTML =
+  W.map(([w, n]) => `<button type="button" data-w="${w}" aria-pressed="false">${n}<span>${w}</span></button>`).join("") +
+  `<span class="sep" aria-hidden="true"></span>` +
+  `<button type="button" class="feat" id="btnItalic" data-feat="italic" aria-pressed="false">Italic<span>10°</span></button>` +
+  `<button type="button" class="feat" data-ot="tnum" aria-pressed="false">tnum<span>tabular</span></button>` +
+  `<button type="button" class="feat" data-ot="zero" aria-pressed="false">zero<span>0̸</span></button>` +
+  `<button type="button" class="feat" data-ot="ss01" aria-pressed="false">ss01<span>0·</span></button>` +
+  `<button type="button" class="feat" data-ot="frac" aria-pressed="false">frac<span>⅜</span></button>` +
+  `<button type="button" class="feat" data-ot="ordn" aria-pressed="false">ordn<span>1ª</span></button>` +
+  `<button type="button" class="feat" data-ot="sups" aria-pressed="false">sups<span>X²</span></button>` +
+  `<button type="button" class="feat" data-ot="subs" aria-pressed="false">subs<span>X₂</span></button>`;
+$("water").innerHTML = W.map(([w, n]) => `<div style="font-weight:${w}"><small>${n}</small><span class="wt"></span></div>`).join("");
+$("wshow").innerHTML = W.map(([w, n]) => `<div><small><b>${n}</b>${w}</small><span style="font-weight:${w}">ELEVATE THE HAZE</span></div>`).join("");
+// hero: size the wordmark to the full width (uniwidth: the same at every weight)
+// fit the wordmark by its ink, not its text box: the first E's left edge and the last E's right edge
+// land exactly on the page padding. The rendered width comes from the page (so kerning counts);
+// canvas only supplies the two side bearings.
+const fitMega = () => {
+  const mega = $("mega"), sp = mega.firstElementChild;
+  const ctx = (fitMega.c ||= document.createElement("canvas").getContext("2d"));
+  ctx.font = '700 1000px "DX"';
+  const first = sp.textContent[0], last = sp.textContent[sp.textContent.length - 1];
+  // side bearings from the outline data (canvas ink boxes are not exact), as a share of the advance
+  const side = ch => {
+    const data = (M.weights.Bold || {})[M.cmap[ch.codePointAt(0)]];
+    if (!data) return [0, 0];
+    const xs = data[1].flatMap(c => decode(c).map(q => q.x)), adv = data[0] * K;
+    return [Math.min(...xs) / adv, (adv - Math.max(...xs)) / adv];
+  };
+  const lsb = side(first)[0] * ctx.measureText(first).width, rsb = side(last)[1] * ctx.measureText(last).width;   // at 1000px
+  sp.style.marginLeft = "0px";
+  mega.style.fontSize = "1000px";
+  const ink = sp.getBoundingClientRect().width - lsb - rsb;
+  if (!ink) return;
+  const size = 1000 * mega.clientWidth / ink;
+  mega.style.fontSize = size + "px";
+  sp.style.marginLeft = (-lsb * size / 1000) + "px";
+};
+document.fonts.ready.then(fitMega);
+addEventListener("resize", fitMega);
+$("sections").innerHTML = SECTIONS.map(([title, cps]) =>
+  `<h2>${esc(title)} <span>${cps.length} characters</span></h2><div class="grid">` +
+  cps.map(cp => { const ch = esc(String.fromCodePoint(cp)); return `<button type="button" class="cell" data-cp="${cp}" aria-label="${esc(NAMES[cp] || hex(cp))}"><span class="c">${ch}</span><span class="n">${cp}</span><span class="g">${ch}</span></button>`; }).join("") +
+  `</div>`).join("");
+
+var ALLCP = SECTIONS.flatMap(s => s[1]);
+
+function syncFeatures() {
+  document.body.classList.toggle("is-italic", isItalic);
+  document.body.classList.toggle("is-vf", isVF);
+  $("btnItalic").setAttribute("aria-pressed", String(isItalic));
+  const activeOT = Object.entries(otState).filter(([, v]) => v).map(([k]) => `"${k}" 1`);
+  document.body.style.setProperty("--ot", activeOT.length ? activeOT.join(", ") : "normal");
+  for (const b of $("weights").querySelectorAll("button[data-ot]")) b.setAttribute("aria-pressed", String(!!otState[b.dataset.ot]));
+  const exact = W.find(x => x[0] === weight);
+  const label = (isVF ? `VF ${weight}` : (exact ? exact[1] : String(weight))) + (isItalic ? " Italic" : "");
+  $("title").innerHTML = `Showing <b>${esc(FAMILY)} ${esc(label)}</b>`;
+}
+function setWeight(w, fromVF = false) {
+  weight = w;
+  isVF = fromVF;
+  $("vf").value = w;
+  $("vfo").textContent = fromVF ? `${w} VF` : String(w);
+  document.body.style.setProperty("--w", w);
+  for (const el of document.querySelectorAll(".cell .g, #sample")) el.style.fontWeight = w;
+  $("title").style.fontWeight = w;
+  for (const b of $("weights").querySelectorAll("button[data-w]")) b.setAttribute("aria-pressed", String(!isVF && +b.dataset.w === w));
+  syncFeatures();
+  if (typeof msRender === "function" && window.MEASURE) msRender();
+  const exact = W.find(x => x[0] === w);
+  if (!isVF && exact && location.hash.slice(1) !== exact[1].toLowerCase()) history.replaceState(null, "", "#" + exact[1].toLowerCase());
+}
+function inspect(cp) {
+  current = cp;
+  const ch = String.fromCodePoint(cp);
+  for (const c of document.querySelectorAll(".cell[aria-current]")) c.removeAttribute("aria-current");
+  document.querySelector(`.cell[data-cp="${cp}"]`)?.setAttribute("aria-current", "true");
+  const i = ALLCP.indexOf(cp), nb = d => String.fromCodePoint(ALLCP[(i + d + ALLCP.length) % ALLCP.length]);
+  $("mprevG").textContent = nb(-1); $("mnextG").textContent = nb(1);
+  if (typeof msRender === "function" && window.MEASURE) msRender();
+}
+function render() {
+  const t = $("txt").value || " ";
+  const sz = +$("sz").value;
+  $("szo").textContent = sz + " px";
+  $("sample").textContent = t;
+  $("sample").style.fontSize = sz + "px";
+  const lh = +$("lh").value;
+  $("lho").textContent = lh.toFixed(2);
+  $("sample").style.lineHeight = lh;
+  for (const s of $("water").querySelectorAll(".wt")) s.textContent = t;
+}
+
+render();
+</script>
+<script>
+// separate script blocks: an error in one block does not stop the next ones (old Safari safety)
+// ---- Ukur: grid, points, corner radii and a live ruler on the shipped outlines ----
+const M = window.MEASURE || {cap: 1000, cmap: {}, weights: {}, rules: {}};   // the page still works if measure.js fails to load
+const msOpt = {grid: true, metrics: true, pts: true, corners: true, ruler: true};
+let rulerPin = null, rulerHover = null;
+const K = 1000 / M.cap;                       // font units -> design units (cap height = 1000)
+const f1 = v => (Math.round(v * 10) / 10).toString();
+const r0 = v => Math.round(v).toString();
+function decode(flat) {                        // TrueType contour -> [{x,y,on}]
+  const p = [];
+  for (let i = 0; i < flat.length; i += 3) p.push({x: flat[i] * K, y: flat[i + 1] * K, on: !!flat[i + 2]});
+  return p;
+}
+function segments(p) {                         // -> list of {a, c (control or null), b}; implied on-points added
+  const n = p.length, segs = [];
+  let s = p.findIndex(q => q.on);
+  let start;
+  if (s < 0) { start = {x: (p[0].x + p[n - 1].x) / 2, y: (p[0].y + p[n - 1].y) / 2, on: true}; s = 0; }
+  else { start = p[s]; s = s + 1; }
+  let cur = start, ctrl = null;
+  for (let k = 0; k < n; k++) {
+    const q = p[(s + k) % n];
+    if (q === start) break;
+    if (q.on) { segs.push({a: cur, c: ctrl, b: q}); cur = q; ctrl = null; }
+    else if (ctrl) { const m = {x: (ctrl.x + q.x) / 2, y: (ctrl.y + q.y) / 2, on: true, implied: true}; segs.push({a: cur, c: ctrl, b: m}); cur = m; ctrl = q; }
+    else ctrl = q;
+  }
+  segs.push({a: cur, c: ctrl, b: start});
+  return segs;
+}
+function flatten(segs) {
+  const pts = [];
+  for (const s of segs) {
+    if (!s.c) { pts.push([s.b.x, s.b.y]); continue; }
+    for (let i = 1; i <= 10; i++) { const t = i / 10, u = 1 - t;
+      pts.push([u * u * s.a.x + 2 * u * t * s.c.x + t * t * s.b.x, u * u * s.a.y + 2 * u * t * s.c.y + t * t * s.b.y]); }
+  }
+  return pts;
+}
+function crossings(polys, horiz, v) {          // ink runs along a horizontal (y = v) or vertical (x = v) line
+  const xs = [];
+  for (const P of polys) for (let i = 0; i < P.length; i++) {
+    const a = P[i], b = P[(i + 1) % P.length];
+    const [a0, a1, b0, b1] = horiz ? [a[1], a[0], b[1], b[0]] : [a[0], a[1], b[0], b[1]];
+    if ((a0 <= v) !== (b0 <= v)) xs.push(a1 + (v - a0) * (b1 - a1) / (b0 - a0));
+  }
+  xs.sort((p, q) => p - q);
+  const runs = [];
+  for (let i = 0; i + 1 < xs.length; i += 2) runs.push([xs[i], xs[i + 1]]);
+  return runs;
+}
+function corners(segsList) {                   // curve runs between two on-curve points; axis-aligned ends = clean corner
+  const out = [];
+  for (const segs of segsList) {
+    let i = 0;
+    const n = segs.length;
+    // group consecutive curve segments joined at implied points
+    const runs = []; let run = null;
+    for (const s of segs) {
+      if (s.c) { if (run && run.at === s.a) run.segs.push(s); else { run = {segs: [s]}; runs.push(run); } run.at = s.b.implied ? s.b : null; }
+      else run = null;
+    }
+    for (const r of runs) {
+      const A = r.segs[0].a, B = r.segs[r.segs.length - 1].b, c0 = r.segs[0].c, c1 = r.segs[r.segs.length - 1].c;
+      const ax = Math.abs(c0.x - A.x) < 0.6 || Math.abs(c0.y - A.y) < 0.6;
+      const bx = Math.abs(c1.x - B.x) < 0.6 || Math.abs(c1.y - B.y) < 0.6;
+      const perp = (Math.abs(c0.x - A.x) < 0.6) !== (Math.abs(c1.x - B.x) < 0.6);
+      const mid = r.segs[Math.floor(r.segs.length / 2)];
+      const t = r.segs.length % 2 ? 0.5 : 0, u = 1 - t;
+      const mp = r.segs.length % 2 ? {x: u * u * mid.a.x + 2 * u * t * mid.c.x + t * t * mid.b.x, y: u * u * mid.a.y + 2 * u * t * mid.c.y + t * t * mid.b.y} : mid.a;
+      // a "joint": one end is a clean corner end, the other is where a straight stroke cuts into the arc
+      const prevLine = segs.find(s => s.b === A && !s.c), nextLine = segs.find(s => s.a === B && !s.c);
+      const joint = !(ax && bx && perp) && ((ax && nextLine) || (bx && prevLine));
+      out.push({A, B, rx: Math.abs(B.x - A.x), ry: Math.abs(B.y - A.y), clean: ax && bx && perp, joint, mp});
+    }
+  }
+  return out;
+}
+function area(P) { let a = 0; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; }
+function msRender() {
+  const wname = nearestWName(weight);
+  const gname = M.cmap[current];
+  const ch = String.fromCodePoint(current);
+  $("mname").textContent = ch; $("mw").textContent = "· " + wname;
+  const svg = $("msvg");
+  if (!gname || !(M.weights[wname] || {})[gname]) { svg.innerHTML = ""; $("mside").innerHTML = "<p class='hint'>No data.</p>"; return; }
+  const [advU, conts] = M.weights[wname][gname];
+  const adv = advU * K;
+  const pts = conts.map(decode), segsList = pts.map(segments), polys = segsList.map(flatten);
+  const asc = M.asc * K, desc = M.desc * K;
+  // one fixed frame for every glyph (as wide as the widest glyph), glyph centred in it,
+  // so the grid keeps the same scale when stepping through glyphs
+  if (!msRender.frame) msRender.frame = Math.max(600, ...Object.values(M.weights).flatMap(w => Object.values(w).map(g => g[0] * K)));
+  const FR = msRender.frame, x0 = (adv - FR) / 2 - 90, x1 = x0 + FR + 180, yTop = asc + 60, yBot = desc - 60;
+  svg.setAttribute("viewBox", `${x0} ${-yTop} ${x1 - x0} ${yTop - yBot}`);
+  const S = (x1 - x0) / (svg.clientWidth || 900);   // design units per screen pixel
+  const px = v => v * S;
+  const fz = v => px(v * ((svg.clientWidth || 900) < 600 ? .62 : .8));   // label size: small, smaller still on phones
+  const ink = getComputedStyle(document.body).getPropertyValue("color");
+  const mute = getComputedStyle($("mside")).getPropertyValue("--mute") || "#999";
+  let g = "";
+  if (msOpt.grid) {
+    for (let x = Math.ceil(x0 / 50) * 50; x <= x1; x += 50) g += `<line x1="${x}" y1="${-yTop}" x2="${x}" y2="${-yBot}" stroke="var(--rule)" stroke-width="${px(x % 250 ? .5 : 1)}" opacity="${x % 250 ? .55 : 1}"/>`;
+    for (let y = Math.ceil(yBot / 50) * 50; y <= yTop; y += 50) g += `<line x1="${x0}" y1="${-y}" x2="${x1}" y2="${-y}" stroke="var(--rule)" stroke-width="${px(y % 250 ? .5 : 1)}" opacity="${y % 250 ? .55 : 1}"/>`;
+    for (let x = 0; x <= x1; x += 250) g += `<text x="${x + px(3)}" y="${-yBot - px(4)}" font-size="${fz(10)}" fill="var(--mute)">${x}</text>`;
+    for (let y = Math.ceil(yBot / 250) * 250; y <= yTop; y += 250) g += `<text x="${x0 + px(3)}" y="${-y - px(3)}" font-size="${fz(10)}" fill="var(--mute)">${y}</text>`;
+  }
+  if (msOpt.metrics) {
+    const lines = [[0, "baseline 0"], [1000, "cap height 1000"], [500, "middle 500"], [asc, "ascender " + r0(asc)], [desc, "descender " + r0(desc)]];
+    for (const [y, l] of lines) g += `<line x1="${x0}" y1="${-y}" x2="${x1}" y2="${-y}" stroke="var(--metric)" stroke-width="${px(1)}" ${y === 500 ? `stroke-dasharray="${px(4)} ${px(4)}"` : ""}/><text x="${x1 - px(6)}" y="${-y - px(4)}" text-anchor="end" font-size="${fz(11)}" fill="var(--metric)">${l}</text>`;
+    for (const x of [0, adv]) g += `<line x1="${x}" y1="${-yTop}" x2="${x}" y2="${-yBot}" stroke="var(--metric)" stroke-width="${px(1)}"/>`;
+    g += `<text x="${adv + px(4)}" y="${-yTop + px(14)}" font-size="${fz(11)}" fill="var(--metric)">advance ${r0(adv)}</text>`;
+  }
+  const d = segsList.map(segs => "M" + f1(segs[segs.length - 1].b.x) + " " + f1(-segs[segs.length - 1].b.y) + segs.map(s => s.c ? `Q${f1(s.c.x)} ${f1(-s.c.y)} ${f1(s.b.x)} ${f1(-s.b.y)}` : `L${f1(s.b.x)} ${f1(-s.b.y)}`).join("") + "Z").join("");
+  g += `<path d="${d}" fill="currentColor" fill-opacity="${msOpt.pts ? .16 : .9}" stroke="currentColor" stroke-width="${px(1.2)}"/>`;
+  const cs = corners(segsList);
+  if (msOpt.corners) for (const c of cs) {
+    const col = c.clean ? "var(--ink)" : c.joint ? "var(--mute)" : "var(--accent)";
+    // ellipse centre of a clean corner: the corner point opposite the curve
+    if (c.clean) {
+      const cx = Math.abs(c.A.x - c.mp.x) > Math.abs(c.B.x - c.mp.x) ? c.A.x : c.B.x;
+      const cy = Math.abs(c.A.y - c.mp.y) > Math.abs(c.B.y - c.mp.y) ? c.A.y : c.B.y;
+      g += `<path d="M${f1(c.A.x)} ${f1(-c.A.y)}L${f1(cx)} ${f1(-cy)}L${f1(c.B.x)} ${f1(-c.B.y)}" fill="none" stroke="${col}" stroke-width="${px(1)}" stroke-dasharray="${px(3)} ${px(3)}"/>`;
+    }
+    g += `<text x="${f1(c.mp.x)}" y="${f1(-c.mp.y)}" dy="${px(-6)}" text-anchor="middle" font-size="${fz(11)}" font-weight="600" fill="${col}" paint-order="stroke" stroke="var(--cell)" stroke-width="${px(3)}">${r0(c.rx)}×${r0(c.ry)}</text>`;
+  }
+  if (msOpt.pts) for (const P of pts) {
+    for (let i = 0; i < P.length; i++) {
+      const q = P[i];
+      if (!q.on) { for (const nb of [P[(i + P.length - 1) % P.length], P[(i + 1) % P.length]]) g += `<line x1="${f1(q.x)}" y1="${f1(-q.y)}" x2="${f1(nb.x)}" y2="${f1(-nb.y)}" stroke="var(--mute)" stroke-width="${px(.8)}"/>`; }
+    }
+    for (const q of P) g += q.on ? `<rect x="${f1(q.x - px(3.5))}" y="${f1(-q.y - px(3.5))}" width="${px(7)}" height="${px(7)}" fill="var(--cell)" stroke="currentColor" stroke-width="${px(1.3)}"/>` : `<circle cx="${f1(q.x)}" cy="${f1(-q.y)}" r="${px(3)}" fill="var(--cell)" stroke="var(--mute)" stroke-width="${px(1.2)}"/>`;
+  }
+  // ruler: ink runs and gaps along a horizontal and a vertical line
+  const allx = polys.flat().map(p => p[0]), ally = polys.flat().map(p => p[1]);
+  const bb = allx.length ? [Math.min(...allx), Math.min(...ally), Math.max(...allx), Math.max(...ally)] : [0, 0, adv, 1000];
+  const R = rulerHover || rulerPin || {x: (bb[0] + bb[2]) / 2, y: 500};
+  if (msOpt.ruler && polys.length) {
+    const hr = crossings(polys, true, R.y + 0.01), vr = crossings(polys, false, R.x + 0.01);
+    const dim = (a, b, horiz, at, label, col, dash) => {
+      const [X1, Y1, X2, Y2] = horiz ? [a, -at, b, -at] : [at, -a, at, -b];
+      let t = `<line x1="${f1(X1)}" y1="${f1(Y1)}" x2="${f1(X2)}" y2="${f1(Y2)}" stroke="${col}" stroke-width="${px(1.5)}" ${dash ? `stroke-dasharray="${px(4)} ${px(3)}"` : ""}/>`;
+      for (const [X, Y] of [[X1, Y1], [X2, Y2]]) t += horiz ? `<line x1="${f1(X)}" y1="${f1(Y - px(6))}" x2="${f1(X)}" y2="${f1(Y + px(6))}" stroke="${col}" stroke-width="${px(1.5)}"/>` : `<line x1="${f1(X - px(6))}" y1="${f1(Y)}" x2="${f1(X + px(6))}" y2="${f1(Y)}" stroke="${col}" stroke-width="${px(1.5)}"/>`;
+      const mx = (X1 + X2) / 2, my = (Y1 + Y2) / 2;
+      t += `<text x="${f1(mx + (horiz ? 0 : px(8)))}" y="${f1(my + (horiz ? px(-7) : px(4)))}" text-anchor="${horiz ? "middle" : "start"}" font-size="${fz(12)}" font-weight="600" fill="${col}" paint-order="stroke" stroke="var(--cell)" stroke-width="${px(3)}">${label}</text>`;
+      return t;
+    };
+    g += `<line x1="${x0}" y1="${f1(-R.y)}" x2="${x1}" y2="${f1(-R.y)}" stroke="var(--accent)" stroke-width="${px(.8)}" opacity=".6"/><line x1="${f1(R.x)}" y1="${-yTop}" x2="${f1(R.x)}" y2="${-yBot}" stroke="var(--accent)" stroke-width="${px(.8)}" opacity=".6"/>`;
+    hr.forEach(([a, b], i) => { g += dim(a, b, true, R.y, f1(b - a), "var(--accent)"); if (i) g += dim(hr[i - 1][1], a, true, R.y, f1(a - hr[i - 1][1]), "var(--ink)", true); });
+    vr.forEach(([a, b], i) => { g += dim(a, b, false, R.x, f1(b - a), "var(--accent)"); if (i) g += dim(vr[i - 1][1], a, false, R.x, f1(a - vr[i - 1][1]), "var(--ink)", true); });
+    g += `<text x="${x0 + px(6)}" y="${-yTop + px(14)}" font-size="${fz(11)}" fill="var(--accent)">ruler at y ${r0(R.y)} · x ${r0(R.x)}${TOUCH ? "" : rulerPin ? " (pinned, click again to release)" : " (click to pin)"}</text>`;
+  }
+  svg.innerHTML = g;
+  // side panel
+  const rules = M.rules[wname], C = M.consts;
+  const pr = v => Array.isArray(v) ? v.map(r0).join(" × ") : r0(v);
+  const outer = polys.map(area).map(a => a < 0);   // TrueType: outer contours run clockwise (negative area in y-up)
+  const groups = {};
+  for (const c of cs) { const k = (c.clean ? "" : c.joint ? "~ " : "! ") + r0(c.rx) + "×" + r0(c.ry); groups[k] = (groups[k] || 0) + 1; }
+  const nPts = pts.reduce((a, P) => a + P.length, 0);
+  const bad = cs.filter(c => !c.clean && !c.joint).length, joints = cs.filter(c => c.joint).length;
+  const built = M.constructed.includes(gname);
+  $("mside").innerHTML = `
+    <div class="gh"><div class="gl">${esc(ch)}</div><div class="gi"><b>${esc(NAMES[current] || gname)}</b><span>${hex(current)} · ${esc(gname)}</span><span><i>${esc(wname)}</i> · <span style="white-space:nowrap">ADVANCE ${r0(adv)}</span> · <span style="white-space:nowrap">${pts.length} CONTOURS</span> · <span style="white-space:nowrap">${nPts} POINTS</span></span></div></div>
+    <div class="grp"><h4>Glyph</h4><table>
+      <tr><td>Name</td><td>${esc(gname)}</td></tr>
+      <tr><td>Built from</td><td>${built ? "construction rules" : "<span class='warn'>legacy outline</span>"}</td></tr>
+      <tr><td>Advance</td><td>${r0(adv)}</td></tr>
+      <tr><td>LSB / RSB</td><td>${allx.length ? r0(bb[0]) + " / " + r0(adv - bb[2]) : "–"}</td></tr>
+      <tr><td>Ink width</td><td>${allx.length ? r0(bb[2] - bb[0]) : "–"}</td></tr>
+      <tr><td>Contours · points</td><td>${pts.length} · ${nPts}</td></tr>
+      <tr><td>Clean corners</td><td class="ok">${cs.filter(c => c.clean).length}</td></tr>
+      <tr><td>Stroke-to-arc joins</td><td>${joints}</td></tr>
+      <tr><td>Unclean curves</td><td class="${bad ? "warn" : "ok"}">${bad ? bad : "0 ✓"}</td></tr>
+    </table>
+    <h4 class="rh">Corner radii in this glyph</h4><div class="chips">${Object.keys(groups).length ? Object.entries(groups).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span class="${k.startsWith("!") ? "warn" : k.startsWith("~") ? "jn" : ""}">${esc(k.replace(/^[!~] /, ""))}${n > 1 ? `<i>×${n}</i>` : ""}</span>`).join("") : "<em>no curves</em>"}</div></div>
+    <div class="grp"><h4>Rules · ${esc(wname)}</h4><table>
+      <tr><td>Vertical stem V</td><td>${pr(rules.V)}</td></tr>
+      <tr><td>Horizontal bar H</td><td>${pr(rules.H)}</td></tr>
+      <tr><td>Outer corner, round letters</td><td>${pr(rules.ro)}</td></tr>
+      <tr><td>Outer corner, bowls B P R</td><td>${pr(rules.rb)}</td></tr>
+      <tr><td>Outer corner, figures</td><td>${pr(rules.rf)}</td></tr>
+      <tr><td>Counter corner (round)</td><td>${pr(rules.ri)}</td></tr>
+      <tr><td>Counter corner (bowl / figure)</td><td>${pr(rules.ri_b || rules.ri_s)} / ${pr(rules.ri_f || rules.ri_s)}</td></tr>
+      <tr><td>Middle bar E F H A</td><td>${pr(rules.hm)}</td></tr>
+      <tr><td>Squareness outer / counter</td><td>${C.K_OUT} / ${rules.ki ?? C.K_IN}</td></tr>
+    </table></div>
+    <p class="hint">Units: cap height = 1000. White = clean corner (one whole arc, both ends straight, rx×ry). Grey = a join, where a straight stroke runs into an arc (the tail of Q, the leg of R). Red = an unclean curve. Red ruler = ink thickness on the ruler line; dashed white = gaps.</p>`;
+}
+function msPoint(e) {
+  const svg = $("msvg"), pt = svg.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+  return {x: q.x, y: -q.y};
+}
+// live ruler only with a mouse; on touch screens the drawing just scrolls with the page
+var TOUCH = matchMedia("(hover: none), (pointer: coarse)").matches;
+if (!TOUCH) {
+  $("msvg").addEventListener("pointermove", e => { if (e.pointerType !== "touch" && !rulerPin) { rulerHover = msPoint(e); msRender(); } });
+  $("msvg").addEventListener("pointerleave", () => { rulerHover = null; msRender(); });
+  $("msvg").addEventListener("click", e => { rulerPin = rulerPin ? null : msPoint(e); rulerHover = null; msRender(); });
+}
+$("ms").querySelector(".hd").addEventListener("change", e => { const t = e.target.dataset.t; if (t) { msOpt[t] = e.target.checked; msRender(); } });
+const step = d => { const i = ALLCP.indexOf(current); inspect(ALLCP[(i + d + ALLCP.length) % ALLCP.length]); };
+$("mprev").addEventListener("click", () => step(-1));
+$("mnext").addEventListener("click", () => step(1));
+new ResizeObserver(() => msRender()).observe($("msvg"));
+
+// construction drawing: a word from the shipped outlines, with points, handles and coordinates
+</script>
+<script>
+function drawConstruction(svg, text, wname, labels = true) {
+  const gap = 40, pad = 70;
+  let x = 0, g = "", dots = "", txt = "";
+  const lbl = (px, py, up) => { if (labels) txt += `<text x="${f1(px)}" y="${f1(-py + (up ? -22 : 40))}" text-anchor="middle">${r0(px - ox)}, ${r0(py)}</text>`; };
+  let ox = 0;
+  for (const ch of text) {
+    const gname = M.cmap[ch.codePointAt(0)], data = gname && (M.weights[wname] || {})[gname];
+    if (!data) { x += 400; continue; }
+    const [advU, conts] = data, adv = advU * K;
+    ox = x;
+    const pts = conts.map(c => decode(c).map(q => ({x: q.x + x, y: q.y, on: q.on})));
+    const d = pts.map(segments).map(segs => "M" + f1(segs[segs.length - 1].b.x) + " " + f1(-segs[segs.length - 1].b.y) + segs.map(s => s.c ? `Q${f1(s.c.x)} ${f1(-s.c.y)} ${f1(s.b.x)} ${f1(-s.b.y)}` : `L${f1(s.b.x)} ${f1(-s.b.y)}`).join("") + "Z").join("");
+    g += `<path d="${d}" fill="#ffffff" fill-opacity=".07" stroke="var(--accent)" stroke-width="3" fill-rule="nonzero"/>`;
+    for (const P of pts) P.forEach((q, i) => {
+      if (q.on) { dots += `<rect x="${f1(q.x - 9)}" y="${f1(-q.y - 9)}" width="18" height="18" fill="var(--accent)"/>`; lbl(q.x, q.y, q.y >= 500); }
+      else {
+        for (const nb of [P[(i + P.length - 1) % P.length], P[(i + 1) % P.length]]) dots += `<line x1="${f1(q.x)}" y1="${f1(-q.y)}" x2="${f1(nb.x)}" y2="${f1(-nb.y)}" stroke="var(--accent)" stroke-width="2"/>`;
+        dots += `<circle cx="${f1(q.x)}" cy="${f1(-q.y)}" r="8" fill="var(--accent)"/>`;
+      }
+    });
+    x += adv + gap;
+  }
+  const w = x - gap;
+  svg.setAttribute("viewBox", `${-pad} ${-1000 - pad - 40} ${w + 2 * pad} ${1000 + 2 * pad + 80}`);
+  svg.innerHTML = g + dots + `<g font-family="ui-monospace,Menlo,monospace" font-size="26" fill="var(--mute)">${txt}</g>`;
+}
+drawConstruction($("consFree"), "FREE", "Bold", false);
+</script>
+<script>
+
+
+$("weights").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.w) setWeight(+b.dataset.w, false);
+  else if (b.dataset.feat === "italic") { isItalic = !isItalic; syncFeatures(); }
+  else if (b.dataset.ot) {
+    const k = b.dataset.ot;
+    otState[k] = !otState[k];
+    if (k === "zero" && otState.zero) otState.ss01 = false;
+    if (k === "ss01" && otState.ss01) otState.zero = false;
+    if (k === "sups" && otState.sups) otState.subs = false;
+    if (k === "subs" && otState.subs) otState.sups = false;
+    syncFeatures();
+  }
+});
+$("presets").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  $("txt").value = b.dataset.p;
+  if ("ot" in b.dataset) {
+    for (const k of Object.keys(otState)) otState[k] = false;
+    for (const k of b.dataset.ot.split(",")) if (k in otState) otState[k] = true;
+    syncFeatures();
+  }
+  render();
+});
+$("vf").addEventListener("input", () => setWeight(+$("vf").value, true));
+$("sections").addEventListener("click", e => { const c = e.target.closest(".cell"); if (c) { inspect(+c.dataset.cp); $("ms").scrollIntoView({behavior: "smooth", block: "start"}); } });
+$("txt").addEventListener("input", render);
+$("sz").addEventListener("input", render);
+$("lh").addEventListener("input", render);
+const QS = new URLSearchParams(location.search);
+if (QS.get("italic") === "1") isItalic = true;
+for (const k of Object.keys(otState)) if (QS.get(k) === "1") otState[k] = true;
+const qms = QS.get("ms");
+const fromHash = () => { const h = location.hash.slice(1).toLowerCase(); const f = W.find(x => x[1].toLowerCase() === h); setWeight(f ? f[0] : weight); };
+window.addEventListener("hashchange", fromHash);
+if (matchMedia("(max-width:600px)").matches) $("sz").value = 30;
+[render, () => inspect(+(QS.get("cp") || current)), fromHash].forEach(f => { try { f(); } catch (e) { setTimeout(() => { throw e; }); } });
+if (QS.get("vf")) setWeight(Math.max(100, Math.min(900, +QS.get("vf") || 700)), true);
+if (qms) $("ms").scrollIntoView();
+</script>
+</body>
+</html>
