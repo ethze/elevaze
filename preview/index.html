@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevaze · an all-caps extended display family by Ethze</title>
+<meta name="description" content="Elevaze: a free, open-source all-caps extended display typeface by Ethze. 9 weights, italics, variable 100–900, Latin, Cyrillic and Greek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE  a type launch page: engineered, confident, quiet until it needs to be loud
+   IDEA   the font sells itself at full size; the measuring view proves how it was built
+   PICTURE a full-width ELEVAZE wordmark in Bold
+   COLOUR near-black ground, layered greys, one signal red (#ff0000) for action and live measurements
+   TYPE   Elevaze for display and specimens; Inter for labels and body copy
+   LAYOUT full width; hero, stats strip, weights, tester, measure, features, glyph map, download; one column on phones */
+@font-face{font-family:"DX";src:url("fonts/Elevaze-Thin.woff2?v=a8fec81347") format("woff2");font-weight:100;font-style:normal;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-ThinItalic.woff2?v=0acce279ef") format("woff2");font-weight:100;font-style:italic;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-ExtraLight.woff2?v=4c5b7b0d0c") format("woff2");font-weight:200;font-style:normal;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-ExtraLightItalic.woff2?v=14f033f2a1") format("woff2");font-weight:200;font-style:italic;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-Light.woff2?v=26bb58a593") format("woff2");font-weight:300;font-style:normal;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-LightItalic.woff2?v=bb167d2943") format("woff2");font-weight:300;font-style:italic;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-Regular.woff2?v=3501539edc") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-Italic.woff2?v=23bf37443e") format("woff2");font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-Medium.woff2?v=ac5d8502a5") format("woff2");font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-MediumItalic.woff2?v=bdc8ab7844") format("woff2");font-weight:500;font-style:italic;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-SemiBold.woff2?v=717bf620b4") format("woff2");font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-SemiBoldItalic.woff2?v=876669123f") format("woff2");font-weight:600;font-style:italic;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-Bold.woff2?v=f4893fca8f") format("woff2");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-BoldItalic.woff2?v=e3ef371350") format("woff2");font-weight:700;font-style:italic;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-ExtraBold.woff2?v=18fa62bf7a") format("woff2");font-weight:800;font-style:normal;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-ExtraBoldItalic.woff2?v=b7c7c95f99") format("woff2");font-weight:800;font-style:italic;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-Black.woff2?v=1c30bc9dfa") format("woff2");font-weight:900;font-style:normal;font-display:block}
+@font-face{font-family:"DX";src:url("fonts/Elevaze-BlackItalic.woff2?v=3d68c1b4c8") format("woff2");font-weight:900;font-style:italic;font-display:block}
+@font-face{font-family:"DXVF";src:url("fonts/Elevaze[wght].woff2?v=e00fcdf3ad") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"DXVF";src:url("fonts/Elevaze-Italic[wght].woff2?v=f74d22ed76") format("woff2");font-weight:100 900;font-style:italic;font-display:block}
+:root{color-scheme:dark;--bg:#0c0c0c;--panel:#111111;--cell:#0f0f0f;--soft:#181818;--rule:#262626;--rule2:#363636;--mute:#7c7c7c;--ink:#e6e6e6;--disp:#9a9a9a;--slab:#8a8a8a;--accent:#ff0000;--metric:#5f5f5f;--pad:clamp(12px,1.5vw,24px)}
+body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.09;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.r{color:var(--accent);font-style:normal}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{width:100%;padding:0 var(--pad)}
+/* nav: fixed, see-through, blurred */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:24px;height:56px;padding:0 var(--pad);background:rgba(12,12,12,.45);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.06)}
+.brand{font:700 18px/1 "DX",Inter,sans-serif;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent)}
+.nav .links{display:flex;gap:clamp(14px,2vw,28px);margin-left:auto;font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.nav .links a{text-decoration:none;color:var(--mute);transition:color .15s}
+.nav .links a:hover{color:var(--ink)}
+.dlnav{position:absolute;left:50%;transform:translateX(-50%);font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);text-decoration:none;white-space:nowrap;transition:opacity .15s}
+.dlnav:hover{opacity:.75}
+.dlnav #dlcount{color:var(--mute);margin-left:.6em}
+.dlnav #dlcount:empty{display:none}
+@media(max-width:900px){.nav .links{display:none}.dlnav{position:static;transform:none;margin-left:auto}}
+code{font:13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:var(--soft);padding:2px 5px;border-radius:3px}
+button:focus-visible,input:focus-visible,.cell:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;font:600 14px/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:2px;border:1px solid var(--rule2);color:var(--ink);background:transparent;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.red{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.red:hover{background:#d90000;border-color:#d90000}
+
+/* hero */
+.hero{padding-block:calc(56px + var(--pad)) clamp(32px,5vw,72px);border-bottom:1px solid var(--rule);position:relative;overflow:hidden}
+.mega{font-family:"DX",sans-serif;font-weight:700;color:var(--disp);font-size:12vw;line-height:.651;margin:0;padding-block:.02em 0;white-space:nowrap}
+.mega span{display:inline-block}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:32px;align-items:end;margin-top:clamp(28px,4vw,56px)}
+.lede{font-size:clamp(16px,1.5vw,20px);color:var(--mute);max-width:46ch;margin:0}
+.lede b{color:var(--ink);font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.wnow{font:500 12px/1 ui-monospace,Menlo,monospace;color:var(--mute);margin-top:18px;letter-spacing:.08em}
+.wnow b{color:var(--accent);font-weight:500}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.stats div{padding:26px 0 26px 22px;border-left:1px solid var(--rule)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;color:var(--disp);font:700 clamp(26px,2.9vw,48px)/1 "DX",Inter,sans-serif;white-space:nowrap}
+.stats b em{font-style:normal;color:var(--accent)}
+.stats span{font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+
+/* section heads */
+.sec{padding-top:clamp(48px,7vw,104px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:28px}
+.head h2{font:700 clamp(30px,4.4vw,64px)/.95 "DX",Inter,sans-serif;margin:10px 0 0;color:var(--disp)}
+.head p{color:var(--mute);margin:0;max-width:52ch;justify-self:end}
+.num{font:500 12px/1 ui-monospace,Menlo,monospace;color:var(--accent);letter-spacing:.12em}
+
+/* weights showcase */
+.wshow{border-top:1px solid var(--rule)}
+.wshow div{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px;border-bottom:1px solid var(--rule);padding:6px 0}
+.wshow small{font:12px/1.3 ui-monospace,Menlo,monospace;color:var(--mute)}
+.wshow small b{display:block;color:var(--ink);font:500 14px Inter,sans-serif}
+.wshow span{font-family:"DX";color:var(--disp);font-size:clamp(26px,4.4vw,68px);line-height:1.1;white-space:nowrap;overflow:hidden}
+.wshow div:hover span{color:var(--accent)}
+
+/* control bar */
+.bar{position:sticky;top:56px;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin-top:28px}
+.weights{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:thin;align-items:center}
+.weights .sep{flex:none;width:1px;height:28px;background:var(--rule);margin:0 6px}
+.weights button{flex:none;font:500 13px/1 Inter,sans-serif;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:2px;padding:0 12px;height:42px;cursor:pointer}
+.weights button span{display:block;font-size:11px;color:var(--mute);margin-top:3px}
+.weights button:hover{border-color:var(--rule2)}
+.weights button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.weights button[aria-pressed=true] span{color:inherit;opacity:.7}
+.weights button.feat[aria-pressed=true]{background:var(--accent);color:#fff}
+#title{font:600 13px/1 Inter,sans-serif;color:var(--mute);white-space:nowrap;margin-left:auto;padding-left:16px}
+#title b{color:var(--ink);font-weight:600}
+
+/* tester */
+.is-italic .cell .g,.is-italic #sample,.is-italic .water div{font-style:italic}
+.cell .g,#sample,.water div{font-feature-settings:var(--ot,normal)}
+.is-vf .cell .g,.is-vf #sample{font-family:"DXVF","DX",sans-serif}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets button{font:500 12px/1 Inter,sans-serif;padding:8px 12px;border:1px solid var(--rule2);background:transparent;color:var(--ink);border-radius:2px;cursor:pointer}
+.presets button:hover{border-color:var(--accent);color:var(--accent)}
+.top{padding-top:24px}
+.tester{display:flex;flex-direction:column;gap:12px}
+.tester label{font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.tester input[type=text]{font:16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--rule2);border-radius:2px;padding:10px 14px;width:100%;height:48px}
+.tester input[type=text]:focus{border-color:var(--accent);outline:0}
+.row{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mute)}
+.row label{width:7.5em;flex:none;text-transform:none!important;letter-spacing:0!important}
+.row input[type=range]{flex:1;accent-color:var(--accent);height:40px}
+.row output{width:4.5em;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sample{font-family:"DX";line-height:.92;overflow-wrap:anywhere;border:1px solid var(--rule);background:var(--panel);padding:20px;flex:1;min-height:170px}
+.water{display:grid;gap:2px}
+.water div{font-family:"DX";font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:clip;display:flex;gap:14px;align-items:baseline}
+.water div small{font:12px ui-monospace,Menlo,monospace;color:var(--mute);width:6.5em;flex:none}
+
+/* measure */
+.ms{border:1px solid var(--rule);background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:min(100vh,1140px);min-height:640px}   /* fixed: switching glyphs never moves the page */
+.ms .stage{position:relative;border-right:1px solid var(--rule);display:flex;flex-direction:column;min-height:0}
+.ms svg{display:block;width:100%;flex:1;min-height:0;touch-action:none;cursor:crosshair;color:var(--ink)}
+.ms .hd{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--rule);font-size:12.5px}
+.ms .hd h3{margin:0 auto 0 0;font:600 14px Inter,sans-serif;white-space:nowrap}
+.ms .hd h3 #mname{color:var(--accent)}
+.ms .hd label{display:flex;gap:6px;align-items:center;color:var(--mute);cursor:pointer;min-height:32px}
+.ms .hd input{accent-color:var(--accent)}
+.mnav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
+.mnav button{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:clamp(110px,11vw,160px);padding:0 clamp(20px,2.4vw,40px);background:transparent;border:0;color:var(--ink);cursor:pointer;font:600 13px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.mnav button+button{border-left:1px solid var(--rule)}
+.mnav button .ar{font:700 clamp(36px,3.4vw,56px)/1 "DX",sans-serif;color:var(--accent)}
+.mnav button .ng{font:700 clamp(48px,4.6vw,80px)/1 "DX",sans-serif;color:var(--disp)}
+.mnav button:hover{background:var(--accent);color:#fff}
+.mnav button:hover .ar,.mnav button:hover .ng{color:#fff}
+.ms .hd button{font:inherit;font-size:14px;padding:0 12px;height:32px;border:1px solid var(--rule2);background:transparent;color:inherit;border-radius:2px;cursor:pointer}
+.ms .hd button:hover{border-color:var(--accent);color:var(--accent)}
+.ms .side{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ms .sidein{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding:clamp(20px,2.4vw,40px);font-size:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(20px,2.4vw,40px);align-content:start}
+.ms .gh{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:end;padding-bottom:24px;border-bottom:1px solid var(--rule)}
+.ms .gh .gl{font:700 clamp(110px,11vw,200px)/.8 "DX",sans-serif;color:var(--disp)}
+.ms .gh .gi{display:flex;flex-direction:column;gap:8px;font:500 12px/1.4 ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.08em}
+.ms .gh .gi b{font:700 clamp(18px,1.6vw,26px)/1.1 "DX",sans-serif;color:var(--ink);letter-spacing:0}
+.ms .gh .gi i{font-style:normal;color:var(--accent)}
+.ms .grp{min-width:0}
+.ms .hint{grid-column:1/-1}
+.ms .sidein h4{margin:0 0 8px;font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.ms .sidein h4:first-child{margin-top:0}
+.ms table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ms td{padding:7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ms td:last-child{text-align:right;color:var(--ink)}
+.ms td:first-child{color:var(--mute);padding-right:8px}
+.ms .ok{color:var(--ink)}.ms .warn{color:var(--accent)}
+.ms .hint{color:var(--mute);font-size:12px;margin:10px 0 0}
+.ms svg text{font-family:Inter,sans-serif}
+
+/* features & scripts */
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.feat-card{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px 20px 22px;background:var(--cell)}
+.feat-card code{background:none;padding:0;color:var(--accent);font-size:12px}
+.feat-card p{margin:6px 0 14px;font-size:13px;color:var(--mute)}
+/* tip: optical left alignment at display sizes */
+.tip{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid var(--rule);border-top:0;background:var(--cell)}
+.tip .tx{padding:clamp(20px,2.4vw,40px);border-right:1px solid var(--rule)}
+.tip .tx code.k{color:var(--accent);font-size:12px;background:none;padding:0}
+.tip .tx h3{margin:10px 0 12px;font:700 clamp(18px,1.7vw,26px)/1.15 "DX",sans-serif;color:var(--ink)}
+.tip .tx p{margin:0 0 12px;color:var(--mute);font-size:14px;line-height:1.6}
+.tip .tx p b{color:var(--ink);font-weight:500}
+.tip pre{margin:16px 0 0;padding:14px 16px;border:1px solid var(--rule2);font:500 13px/1.6 ui-monospace,Menlo,monospace;color:var(--ink);overflow:auto}
+.tip pre i{font-style:normal;color:var(--accent)}
+.tip .demo{display:grid;grid-template-rows:1fr 1fr;min-width:0}
+.tip .trow{position:relative;padding:clamp(20px,2.4vw,40px);padding-left:calc(clamp(20px,2.4vw,40px) + 1px);overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+.tip .trow+.trow{border-top:1px solid var(--rule)}
+.tip .trow::before{content:"";position:absolute;top:0;bottom:0;left:clamp(20px,2.4vw,40px);width:1px;background:var(--accent)}
+.tip .trow .w{font:700 clamp(48px,6.4vw,124px)/.8 "DX",sans-serif;color:var(--disp);white-space:nowrap}
+.tip .trow .l{font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tip .trow .l i{font-style:normal;color:var(--accent)}
+@media(max-width:960px){.tip{grid-template-columns:minmax(0,1fr)}.tip .tx{border-right:0;border-bottom:1px solid var(--rule)}}
+.feat-card .s{font-family:"DX";font-weight:700;font-size:clamp(28px,3vw,48px);line-height:1.1;white-space:nowrap;overflow:hidden}
+.scripts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.scripts div{padding:22px 22px 26px 0;border-right:1px solid var(--rule)}
+.scripts div+div{padding-left:22px}
+.scripts div:last-child{border-right:0}
+.scripts small{font:500 12px ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.1em}
+.scripts p{font-family:"DX";font-weight:700;font-size:clamp(22px,2.6vw,40px);line-height:1.15;margin:10px 0 0;overflow-wrap:anywhere}
+
+/* glyph map */
+#sections h2{font:600 13px/1.3 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:36px 0 10px;display:flex;gap:10px;align-items:baseline}
+#sections h2 span{font-weight:400;color:var(--mute);letter-spacing:0;text-transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.cell{background:var(--cell);height:116px;padding:6px 8px;position:relative;cursor:pointer;border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);color:var(--ink);text-align:left;font:inherit}
+.cell .c{font:300 16px/1 Inter,sans-serif;color:var(--mute);display:block}
+.cell .n{font:10px/1.4 ui-monospace,Menlo,monospace;color:var(--mute);display:block;font-variant-numeric:tabular-nums}
+.cell .g{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:"DX";font-size:36px;line-height:1}
+.cell:hover{background:var(--soft)}
+.cell:hover .g{color:var(--accent)}
+.cell[aria-current=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+
+/* download & footer */
+/* construction drawings */
+.cons{padding-block:clamp(40px,6vw,88px) 0}
+.cons svg{display:block;width:100%;height:auto;overflow:visible}
+.cons .cap{display:flex;justify-content:space-between;gap:16px;font:500 12px/1 ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.12em;margin-bottom:18px}
+.cons .cap b{color:var(--accent);font-weight:500}
+
+/* download: a control panel */
+.dl{margin-top:clamp(64px,9vw,140px);border-block:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.dl .draw{padding:clamp(28px,4vw,64px) var(--pad);border-right:1px solid var(--rule)}
+.dl .panel{padding:clamp(28px,4vw,64px) var(--pad);display:flex;flex-direction:column;gap:22px;justify-content:center}
+.dl table{width:100%;border-collapse:collapse;font:13px/1.4 ui-monospace,Menlo,monospace}
+.dl td{padding:9px 0;border-bottom:1px solid var(--rule);color:var(--mute);letter-spacing:.06em}
+.dl td:last-child{text-align:right;color:var(--ink)}
+.status{display:flex;align-items:center;gap:10px;font:500 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--ink)}
+.status i{width:9px;height:9px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent)}
+@media(prefers-reduced-motion:no-preference){.status i{animation:blink 1.4s steps(2,end) infinite}}
+@keyframes blink{50%{opacity:.2}}
+.dl .cta .btn{height:52px;padding:0 24px}
+footer{color:var(--mute);font-size:13px;padding:28px var(--pad) 40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--rule)}
+footer b{color:var(--ink);font-weight:500}
+
+@media(max-width:1100px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.ms .sidein{grid-template-columns:minmax(0,1fr)}.dl{grid-template-columns:minmax(0,1fr)}.dl .draw{border-right:0;border-bottom:1px solid var(--rule)}.ms{grid-template-columns:minmax(0,1fr);height:auto}.ms .stage{border-right:0;border-bottom:1px solid var(--rule)}.ms svg{flex:none;height:auto;aspect-ratio:1/1.15}.ms .sidein{overflow:visible}.ms .side{display:contents}.ms .stage{order:1}.mnav{order:2;border-bottom:1px solid var(--rule)}.ms .sidein{order:3}.mnav button{min-height:88px;padding:0 16px}.mnav button .ng{font-size:44px}.mnav button .ar{font-size:30px}.top{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}.head p{justify-self:start}.hero-row,.dl{grid-template-columns:minmax(0,1fr)}.scripts{grid-template-columns:minmax(0,1fr)}.scripts div,.scripts div+div{padding:20px 0;border-right:0;border-bottom:1px solid var(--rule)}}
+@media(max-width:700px){.wshow span{font-size:5.4vw}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-left:0;padding-left:0;border-bottom:1px solid var(--rule)}.wshow div{grid-template-columns:minmax(0,1fr);gap:0}.feats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.cell{height:96px}.cell .g{font-size:28px}.water div{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">ELEVAZE<span>.</span></a>
+  <a class="dlnav" href="#download">Download font<span id="dlcount"></span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#weights-show">Weights</a><a href="#tester">Tester</a><a href="#measure">Rules</a><a href="#features">Features</a><a href="#glyphs">Glyphs</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="wrap hero">
+    <h1 class="mega" id="mega"><span>ELEVAZE</span></h1>
+    <div class="hero-row">
+      <p class="lede"><b>An all-caps extended display family by Ethze.</b> Nine weights with italics and a variable axis from 100 to 900. Every weight shares one width, so you can change weight without reflowing a layout.</p>
+      <div>
+        <div class="cta"><a class="btn red" href="#download">Download free</a><a class="btn" href="#tester">Try it</a></div>
+        <div class="wnow" aria-hidden="true">ELEVAZE <b>BOLD</b> · WGHT 700</div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap stats" aria-label="Family at a glance">
+    <div><b>18</b><span>Static styles</span></div>
+    <div><b>2</b><span>Variable fonts</span></div>
+    <div><b>1113</b><span>Characters</span></div>
+    <div><b>3</b><span>Scripts</span></div>
+    <div><b>100<em>–</em>900</b><span>Weight axis</span></div>
+  </section>
+
+  <section class="wrap sec" id="weights-show">
+    <div class="head"><div><span class="num">01 / WEIGHTS</span><h2>Nine weights<i class="r">.</i><br>One width<i class="r">.</i></h2></div><p>From a hairline Thin to a dense Black, with a matching 10° italic for each. Lines set in any weight take the same space, so you can change weight without reflowing a layout.</p></div>
+    <div class="wshow" id="wshow"></div>
+  </section>
+
+  <section class="sec" id="tester">
+    <div class="wrap head"><div><span class="num">02 / TESTER</span><h2>Type something<i class="r">.</i></h2></div><p>Pick a weight, italic or an OpenType feature in the bar, then type.</p></div>
+    <div class="bar"><div class="wrap"><nav class="weights" id="weights" aria-label="Weight and style"></nav></div></div>
+    <div class="wrap top">
+      <div class="tester">
+        <label for="txt">Your text</label>
+        <input type="text" id="txt" value="ELEVATE THE HAZE 2026">
+        <div class="presets" id="presets">
+          <button type="button" data-p="ELEVATE THE HAZE 2026" data-ot="">Default</button>
+          <button type="button" data-p="01:11.11  /  08:88.88  /  12:34.56" data-ot="tnum">Stopwatch (tnum)</button>
+          <button type="button" data-p="0O2026 · 3/8 · 15/32 · 99/100 · 1a 2o · CO₂ · 10⁶" data-ot="zero,frac,ordn">OpenType pack</button>
+          <button type="button" data-p="İSTANBUL · ŁÓDŹ · PRAHA · BUCUREȘTI · ČĎĚŇŘŤŮ" data-ot="">Europe &amp; Turkish</button>
+          <button type="button" data-p="TIẾNG VIỆT · ẮẰẲẴ · ẤẦẨẪ · ƠƯĐ · PHỞ HÀ NỘI" data-ot="">Vietnamese</button>
+          <button type="button" data-p="ΑΘΗΝΑ · ΘΕΣΣΑΛΟΝΙΚΗ · ΕΛΛΑΔΑ · ΚΟΣΜΟΣ · ΩΜΕΓΑ" data-ot="">Greek</button>
+          <button type="button" data-p="МОСКВА · КИЇВ · БЕОГРАД · СОФИЯ · СКОРОСТЬ · ДВИЖЕНИЕ" data-ot="">Cyrillic</button>
+        </div>
+        <div class="row"><label for="sz">Size</label><input type="range" id="sz" min="16" max="160" value="64"><output id="szo">64 px</output></div>
+        <div class="row"><label for="lh">Line height</label><input type="range" id="lh" min="0.8" max="1.6" step="0.02" value="0.92"><output id="lho">0.92</output></div>
+        <div class="row"><label for="vf">Variable wght</label><input type="range" id="vf" min="100" max="900" step="1" value="700"><output id="vfo">700</output></div>
+        <div class="row"><span id="title"></span></div>
+        <div class="sample" id="sample"></div>
+        <div class="water" id="water"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="measure">
+    <div class="head"><div><span class="num">03 / BUILT BY RULES</span><h2>Measured<i class="r">,</i> not drawn<i class="r">.</i></h2></div><p>Elevaze is generated from code: stems, bars and corner radii come from one set of rules per weight. Inspect any glyph on its grid, with its points, its corner radii and a live ruler. Hover to measure, click to pin.</p></div>
+    <div class="ms" id="ms" aria-label="Measure">
+      <div class="stage">
+        <div class="hd">
+          <h3>Measure · <span id="mname">A</span> <span id="mw" style="color:var(--mute);font-weight:400"></span></h3>
+          <label><input type="checkbox" data-t="grid" checked> Grid</label>
+          <label><input type="checkbox" data-t="metrics" checked> Metrics</label>
+          <label><input type="checkbox" data-t="pts" checked> Points</label>
+          <label><input type="checkbox" data-t="corners" checked> Radii</label>
+          <label><input type="checkbox" data-t="ruler" checked> Ruler</label>
+        </div>
+        <svg id="msvg" role="img" aria-label="Glyph on a measuring grid"></svg>
+      </div>
+      <div class="side"><div class="sidein" id="mside"></div>
+        <div class="mnav"><button type="button" id="mprev" aria-label="Previous glyph"><span class="ar">←</span><span>Prev</span><span class="ng" id="mprevG"></span></button><button type="button" id="mnext" aria-label="Next glyph"><span class="ng" id="mnextG"></span><span>Next</span><span class="ar">→</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="features">
+    <div class="head"><div><span class="num">04 / FEATURES</span><h2>Built for data <i class="r">&amp;</i> display<i class="r">.</i></h2></div><p>Tabular figures for timers and tables, true fractions, superiors and inferiors, ordinals, a slashed or dotted zero, and a full set of arrows.</p></div>
+    <div class="feats">
+      <div class="feat-card"><code>tnum</code><p>Tabular figures</p><div class="s" style="font-feature-settings:'tnum'">01:11.11</div></div>
+      <div class="feat-card"><code>zero</code><p>Slashed zero</p><div class="s" style="font-feature-settings:'zero'">0O 2026</div></div>
+      <div class="feat-card"><code>ss01</code><p>Dotted zero</p><div class="s" style="font-feature-settings:'ss01'">0O 1000</div></div>
+      <div class="feat-card"><code>frac</code><p>Fractions</p><div class="s" style="font-feature-settings:'frac'">3/8 15/32</div></div>
+      <div class="feat-card"><code>sups</code><p>Superiors</p><div class="s" style="font-feature-settings:'sups'">M2 X3</div></div>
+      <div class="feat-card"><code>subs</code><p>Inferiors</p><div class="s" style="font-feature-settings:'subs'">CO2 H2O</div></div>
+      <div class="feat-card"><code>ordn</code><p>Ordinals</p><div class="s" style="font-feature-settings:'ordn'">1a 2o</div></div>
+      <div class="feat-card"><code>arrows</code><p>Arrows and symbols</p><div class="s">← ↑ → ↗ ✓</div></div>
+    </div>
+    <div class="tip">
+      <div class="tx">
+        <code class="k">TIP · OPTICAL ALIGNMENT</code>
+        <h3>Line up the ink, not the box.</h3>
+        <p>Every letter carries a little space on each side, its side bearing, so letters never touch. At text sizes you never see it. At display sizes it shows: a headline set flush left starts slightly inside the margin.</p>
+        <p>Pull large type left by <b>about 0.05&nbsp;em</b> for straight-sided capitals like E, H and L, and <b>about 0.03&nbsp;em</b> for round and diagonal ones like O and A. In design apps, nudge the text box; in Illustrator, turn on Optical Margin Alignment.</p>
+        <pre>.headline {
+  font-family: "Elevaze";
+  font-weight: 700;
+  margin-left: <i>-0.05em</i>;
+}</pre>
+      </div>
+      <div class="demo">
+        <div class="trow"><span class="w">ELEVAZE</span><span class="l">As set · ink starts <i>inside</i> the margin</span></div>
+        <div class="trow"><span class="w" style="margin-left:-0.05em">ELEVAZE</span><span class="l">margin-left: <i>-0.05em</i> · ink on the margin</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="glyphs">
+    <div class="head"><div><span class="num">05 / GLYPHS</span><h2>Every character<i class="r">.</i></h2></div><p>The full character set, Latin, Cyrillic and Greek. Lowercase letters show as capitals. Click a glyph to measure it.</p></div>
+    <div id="sections"></div>
+  </section>
+
+  <section class="dl" id="download">
+    <div class="draw">
+      <div class="cons" style="padding:0"><div class="cap"><span>FIG. 01 · <b>FREE</b> · SIL OFL 1.1</span><span>05 / DOWNLOAD</span></div>
+      <svg id="consFree" role="img" aria-label="The word FREE drawn as outlines"></svg></div>
+    </div>
+    <div class="panel">
+      <div class="status"><i></i>PACKAGE READY</div>
+      <table>
+        <tr><td>PACKAGE</td><td>ELEVAZE 1.000</td></tr>
+        <tr><td>LICENSE</td><td>SIL OFL 1.1 · FREE FOR COMMERCIAL USE</td></tr>
+        <tr><td>STATIC</td><td>18 TTF + 18 WOFF2</td></tr>
+        <tr><td>VARIABLE</td><td>2 · WGHT 100–900</td></tr>
+        <tr><td>SCRIPTS</td><td>LATIN · CYRILLIC · GREEK</td></tr>
+        <tr><td>BY</td><td>ETHZE · ELEVATE THE HAZE</td></tr>
+      </table>
+      <div class="cta"><a class="btn red" href="https://github.com/ethze/elevaze/releases/latest/download/Elevaze.zip">Download .zip</a><a class="btn" href="https://github.com/ethze/elevaze">GitHub</a></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span><b>Elevaze</b> by <b>Ethze</b> · Elevate The Haze</span>
+  <span>Derived from Michroma, © 2011 The Michroma Project Authors · SIL Open Font License 1.1</span>
+</footer>
+<script src="measure.js?v=9002f12ada"></script>
+<script>
+{
+const FAMILY = "Elevaze";
+const W = [[100,"Thin"],[200,"ExtraLight"],[300,"Light"],[400,"Regular"],[500,"Medium"],[600,"SemiBold"],[700,"Bold"],[800,"ExtraBold"],[900,"Black"]];
+const SECTIONS = [["Capitals", [65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90]], ["Lowercase (shown as capitals)", [97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122]], ["Figures", [48, 49, 50, 51, 52, 53, 54, 55, 56, 57]], ["Fractions, superiors, inferiors & ordinals", [170, 178, 179, 185, 186, 188, 189, 190, 8260, 8304, 8308, 8309, 8310, 8311, 8312, 8313, 8320, 8321, 8322, 8323, 8324, 8325, 8326, 8327, 8328, 8329]], ["Punctuation & symbols", [33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 58, 59, 60, 61, 62, 63, 64, 91, 92, 93, 94, 95, 96, 123, 124, 125, 126, 161, 162, 163, 164, 165, 166, 167, 168, 169, 171, 172, 174, 175, 176, 177, 180, 181, 182, 183, 184, 187, 191, 215, 247, 385, 390, 394, 400, 402, 408, 409, 413, 435, 436, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 504, 505, 567, 595, 596, 599, 603, 626, 700, 710, 711, 728, 729, 730, 731, 732, 733, 3647, 7482, 7742, 7743, 7748, 7749, 7778, 7779, 7808, 7809, 7810, 7811, 7812, 7813, 7936, 7937, 7938, 7939, 7940, 7941, 7942, 7943, 7944, 7945, 7946, 7947, 7948, 7949, 7950, 7951, 7952, 7953, 7954, 7955, 7956, 7957, 7960, 7961, 7962, 7963, 7964, 7965, 7968, 7969, 7970, 7971, 7972, 7973, 7974, 7975, 7976, 7977, 7978, 7979, 7980, 7981, 7982, 7983, 7984, 7985, 7986, 7987, 7988, 7989, 7990, 7991, 7992, 7993, 7994, 7995, 7996, 7997, 7998, 7999, 8000, 8001, 8002, 8003, 8004, 8005, 8008, 8009, 8010, 8011, 8012, 8013, 8016, 8017, 8018, 8019, 8020, 8021, 8022, 8023, 8025, 8027, 8029, 8031, 8032, 8033, 8034, 8035, 8036, 8037, 8038, 8039, 8040, 8041, 8042, 8043, 8044, 8045, 8046, 8047, 8048, 8049, 8050, 8051, 8052, 8053, 8054, 8055, 8056, 8057, 8058, 8059, 8060, 8061, 8064, 8065, 8066, 8067, 8068, 8069, 8070, 8071, 8072, 8073, 8074, 8075, 8076, 8077, 8078, 8079, 8080, 8081, 8082, 8083, 8084, 8085, 8086, 8087, 8088, 8089, 8090, 8091, 8092, 8093, 8094, 8095, 8096, 8097, 8098, 8099, 8100, 8101, 8102, 8103, 8104, 8105, 8106, 8107, 8108, 8109, 8110, 8111, 8112, 8113, 8114, 8115, 8116, 8118, 8119, 8120, 8121, 8122, 8123, 8124, 8125, 8126, 8127, 8128, 8129, 8130, 8131, 8132, 8134, 8135, 8136, 8137, 8138, 8139, 8140, 8141, 8142, 8143, 8144, 8145, 8146, 8147, 8150, 8151, 8152, 8153, 8154, 8155, 8157, 8158, 8159, 8160, 8161, 8162, 8163, 8164, 8165, 8166, 8167, 8168, 8169, 8170, 8171, 8172, 8173, 8174, 8175, 8178, 8179, 8180, 8182, 8183, 8184, 8185, 8186, 8187, 8188, 8189, 8190, 8208, 8209, 8211, 8212, 8213, 8214, 8216, 8217, 8218, 8220, 8221, 8222, 8224, 8225, 8226, 8230, 8240, 8242, 8243, 8249, 8250, 8319, 8353, 8358, 8360, 8361, 8362, 8363, 8364, 8365, 8366, 8369, 8370, 8372, 8373, 8376, 8377, 8378, 8380, 8381, 8382, 8383, 8451, 8457, 8467, 8470, 8482, 8486, 8494, 8531, 8532, 8539, 8540, 8541, 8542, 8592, 8593, 8594, 8595, 8596, 8597, 8598, 8599, 8600, 8601, 8706, 8709, 8710, 8719, 8721, 8722, 8729, 8730, 8734, 8747, 8776, 8800, 8804, 8805, 8960, 9401, 9632, 9633, 9642, 9643, 9650, 9651, 9652, 9653, 9654, 9655, 9656, 9657, 9660, 9661, 9662, 9663, 9664, 9665, 9666, 9667, 9670, 9671, 9674, 9675, 9676, 9679, 9702, 10003, 10007, 10216, 10217]], ["Accented capitals (Latin-1)", [192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222]], ["Accented lowercase (shown as capitals)", [223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 248, 249, 250, 251, 252, 253, 254, 255]], ["Central & Eastern Europe, Turkish, Romanian", [256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 536, 537, 538, 539, 7838]], ["Vietnamese", [416, 417, 431, 432, 7840, 7841, 7842, 7843, 7844, 7845, 7846, 7847, 7848, 7849, 7850, 7851, 7852, 7853, 7854, 7855, 7856, 7857, 7858, 7859, 7860, 7861, 7862, 7863, 7864, 7865, 7866, 7867, 7868, 7869, 7870, 7871, 7872, 7873, 7874, 7875, 7876, 7877, 7878, 7879, 7880, 7881, 7882, 7883, 7884, 7885, 7886, 7887, 7888, 7889, 7890, 7891, 7892, 7893, 7894, 7895, 7896, 7897, 7898, 7899, 7900, 7901, 7902, 7903, 7904, 7905, 7906, 7907, 7908, 7909, 7910, 7911, 7912, 7913, 7914, 7915, 7916, 7917, 7918, 7919, 7920, 7921, 7922, 7923, 7924, 7925, 7926, 7927, 7928, 7929]], ["Greek", [884, 885, 890, 894, 900, 901, 902, 903, 904, 905, 906, 908, 910, 911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926, 927, 928, 929, 931, 932, 933, 934, 935, 936, 937, 938, 939, 940, 941, 942, 943, 944, 945, 946, 947, 948, 949, 950, 951, 952, 953, 954, 955, 956, 957, 958, 959, 960, 961, 962, 963, 964, 965, 966, 967, 968, 969, 970, 971, 972, 973, 974, 975, 983]], ["Cyrillic", [1024, 1025, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034, 1035, 1036, 1037, 1038, 1039, 1040, 1041, 1042, 1043, 1044, 1045, 1046, 1047, 1048, 1049, 1050, 1051, 1052, 1053, 1054, 1055, 1056, 1057, 1058, 1059, 1060, 1061, 1062, 1063, 1064, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1073, 1074, 1075, 1076, 1077, 1078, 1079, 1080, 1081, 1082, 1083, 1084, 1085, 1086, 1087, 1088, 1089, 1090, 1091, 1092, 1093, 1094, 1095, 1096, 1097, 1098, 1099, 1100, 1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1111, 1112, 1113, 1114, 1115, 1116, 1117, 1118, 1119, 1168, 1169, 1170, 1171, 1172, 1173, 1174, 1175, 1176, 1177, 1178, 1179, 1180, 1181, 1184, 1185, 1186, 1187, 1188, 1189, 1194, 1195, 1198, 1199, 1200, 1201, 1202, 1203, 1206, 1207, 1208, 1209, 1210, 1211, 1216, 1217, 1218, 1231, 1232, 1233, 1234, 1235, 1236, 1237, 1238, 1239, 1240, 1241, 1242, 1243, 1244, 1245, 1246, 1247, 1250, 1251, 1252, 1253, 1254, 1255, 1256, 1257, 1258, 1259, 1260, 1261, 1262, 1263, 1264, 1265, 1266, 1267, 1268, 1269, 1272, 1273]]];
+const NAMES = {"33": "EXCLAMATION MARK", "34": "QUOTATION MARK", "35": "NUMBER SIGN", "36": "DOLLAR SIGN", "37": "PERCENT SIGN", "38": "AMPERSAND", "39": "APOSTROPHE", "40": "LEFT PARENTHESIS", "41": "RIGHT PARENTHESIS", "42": "ASTERISK", "43": "PLUS SIGN", "44": "COMMA", "45": "HYPHEN-MINUS", "46": "FULL STOP", "47": "SOLIDUS", "48": "DIGIT ZERO", "49": "DIGIT ONE", "50": "DIGIT TWO", "51": "DIGIT THREE", "52": "DIGIT FOUR", "53": "DIGIT FIVE", "54": "DIGIT SIX", "55": "DIGIT SEVEN", "56": "DIGIT EIGHT", "57": "DIGIT NINE", "58": "COLON", "59": "SEMICOLON", "60": "LESS-THAN SIGN", "61": "EQUALS SIGN", "62": "GREATER-THAN SIGN", "63": "QUESTION MARK", "64": "COMMERCIAL AT", "65": "LATIN CAPITAL LETTER A", "66": "LATIN CAPITAL LETTER B", "67": "LATIN CAPITAL LETTER C", "68": "LATIN CAPITAL LETTER D", "69": "LATIN CAPITAL LETTER E", "70": "LATIN CAPITAL LETTER F", "71": "LATIN CAPITAL LETTER G", "72": "LATIN CAPITAL LETTER H", "73": "LATIN CAPITAL LETTER I", "74": "LATIN CAPITAL LETTER J", "75": "LATIN CAPITAL LETTER K", "76": "LATIN CAPITAL LETTER L", "77": "LATIN CAPITAL LETTER M", "78": "LATIN CAPITAL LETTER N", "79": "LATIN CAPITAL LETTER O", "80": "LATIN CAPITAL LETTER P", "81": "LATIN CAPITAL LETTER Q", "82": "LATIN CAPITAL LETTER R", "83": "LATIN CAPITAL LETTER S", "84": "LATIN CAPITAL LETTER T", "85": "LATIN CAPITAL LETTER U", "86": "LATIN CAPITAL LETTER V", "87": "LATIN CAPITAL LETTER W", "88": "LATIN CAPITAL LETTER X", "89": "LATIN CAPITAL LETTER Y", "90": "LATIN CAPITAL LETTER Z", "91": "LEFT SQUARE BRACKET", "92": "REVERSE SOLIDUS", "93": "RIGHT SQUARE BRACKET", "94": "CIRCUMFLEX ACCENT", "95": "LOW LINE", "96": "GRAVE ACCENT", "97": "LATIN SMALL LETTER A", "98": "LATIN SMALL LETTER B", "99": "LATIN SMALL LETTER C", "100": "LATIN SMALL LETTER D", "101": "LATIN SMALL LETTER E", "102": "LATIN SMALL LETTER F", "103": "LATIN SMALL LETTER G", "104": "LATIN SMALL LETTER H", "105": "LATIN SMALL LETTER I", "106": "LATIN SMALL LETTER J", "107": "LATIN SMALL LETTER K", "108": "LATIN SMALL LETTER L", "109": "LATIN SMALL LETTER M", "110": "LATIN SMALL LETTER N", "111": "LATIN SMALL LETTER O", "112": "LATIN SMALL LETTER P", "113": "LATIN SMALL LETTER Q", "114": "LATIN SMALL LETTER R", "115": "LATIN SMALL LETTER S", "116": "LATIN SMALL LETTER T", "117": "LATIN SMALL LETTER U", "118": "LATIN SMALL LETTER V", "119": "LATIN SMALL LETTER W", "120": "LATIN SMALL LETTER X", "121": "LATIN SMALL LETTER Y", "122": "LATIN SMALL LETTER Z", "123": "LEFT CURLY BRACKET", "124": "VERTICAL LINE", "125": "RIGHT CURLY BRACKET", "126": "TILDE", "161": "INVERTED EXCLAMATION MARK", "162": "CENT SIGN", "163": "POUND SIGN", "164": "CURRENCY SIGN", "165": "YEN SIGN", "166": "BROKEN BAR", "167": "SECTION SIGN", "168": "DIAERESIS", "169": "COPYRIGHT SIGN", "170": "FEMININE ORDINAL INDICATOR", "171": "LEFT-POINTING DOUBLE ANGLE QUOTATION MARK", "172": "NOT SIGN", "174": "REGISTERED SIGN", "175": "MACRON", "176": "DEGREE SIGN", "177": "PLUS-MINUS SIGN", "178": "SUPERSCRIPT TWO", "179": "SUPERSCRIPT THREE", "180": "ACUTE ACCENT", "181": "MICRO SIGN", "182": "PILCROW SIGN", "183": "MIDDLE DOT", "184": "CEDILLA", "185": "SUPERSCRIPT ONE", "186": "MASCULINE ORDINAL INDICATOR", "187": "RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK", "188": "VULGAR FRACTION ONE QUARTER", "189": "VULGAR FRACTION ONE HALF", "190": "VULGAR FRACTION THREE QUARTERS", "191": "INVERTED QUESTION MARK", "192": "LATIN CAPITAL LETTER A WITH GRAVE", "193": "LATIN CAPITAL LETTER A WITH ACUTE", "194": "LATIN CAPITAL LETTER A WITH CIRCUMFLEX", "195": "LATIN CAPITAL LETTER A WITH TILDE", "196": "LATIN CAPITAL LETTER A WITH DIAERESIS", "197": "LATIN CAPITAL LETTER A WITH RING ABOVE", "198": "LATIN CAPITAL LETTER AE", "199": "LATIN CAPITAL LETTER C WITH CEDILLA", "200": "LATIN CAPITAL LETTER E WITH GRAVE", "201": "LATIN CAPITAL LETTER E WITH ACUTE", "202": "LATIN CAPITAL LETTER E WITH CIRCUMFLEX", "203": "LATIN CAPITAL LETTER E WITH DIAERESIS", "204": "LATIN CAPITAL LETTER I WITH GRAVE", "205": "LATIN CAPITAL LETTER I WITH ACUTE", "206": "LATIN CAPITAL LETTER I WITH CIRCUMFLEX", "207": "LATIN CAPITAL LETTER I WITH DIAERESIS", "208": "LATIN CAPITAL LETTER ETH", "209": "LATIN CAPITAL LETTER N WITH TILDE", "210": "LATIN CAPITAL LETTER O WITH GRAVE", "211": "LATIN CAPITAL LETTER O WITH ACUTE", "212": "LATIN CAPITAL LETTER O WITH CIRCUMFLEX", "213": "LATIN CAPITAL LETTER O WITH TILDE", "214": "LATIN CAPITAL LETTER O WITH DIAERESIS", "215": "MULTIPLICATION SIGN", "216": "LATIN CAPITAL LETTER O WITH STROKE", "217": "LATIN CAPITAL LETTER U WITH GRAVE", "218": "LATIN CAPITAL LETTER U WITH ACUTE", "219": "LATIN CAPITAL LETTER U WITH CIRCUMFLEX", "220": "LATIN CAPITAL LETTER U WITH DIAERESIS", "221": "LATIN CAPITAL LETTER Y WITH ACUTE", "222": "LATIN CAPITAL LETTER THORN", "223": "LATIN SMALL LETTER SHARP S", "224": "LATIN SMALL LETTER A WITH GRAVE", "225": "LATIN SMALL LETTER A WITH ACUTE", "226": "LATIN SMALL LETTER A WITH CIRCUMFLEX", "227": "LATIN SMALL LETTER A WITH TILDE", "228": "LATIN SMALL LETTER A WITH DIAERESIS", "229": "LATIN SMALL LETTER A WITH RING ABOVE", "230": "LATIN SMALL LETTER AE", "231": "LATIN SMALL LETTER C WITH CEDILLA", "232": "LATIN SMALL LETTER E WITH GRAVE", "233": "LATIN SMALL LETTER E WITH ACUTE", "234": "LATIN SMALL LETTER E WITH CIRCUMFLEX", "235": "LATIN SMALL LETTER E WITH DIAERESIS", "236": "LATIN SMALL LETTER I WITH GRAVE", "237": "LATIN SMALL LETTER I WITH ACUTE", "238": "LATIN SMALL LETTER I WITH CIRCUMFLEX", "239": "LATIN SMALL LETTER I WITH DIAERESIS", "240": "LATIN SMALL LETTER ETH", "241": "LATIN SMALL LETTER N WITH TILDE", "242": "LATIN SMALL LETTER O WITH GRAVE", "243": "LATIN SMALL LETTER O WITH ACUTE", "244": "LATIN SMALL LETTER O WITH CIRCUMFLEX", "245": "LATIN SMALL LETTER O WITH TILDE", "246": "LATIN SMALL LETTER O WITH DIAERESIS", "247": "DIVISION SIGN", "248": "LATIN SMALL LETTER O WITH STROKE", "249": "LATIN SMALL LETTER U WITH GRAVE", "250": "LATIN SMALL LETTER U WITH ACUTE", "251": "LATIN SMALL LETTER U WITH CIRCUMFLEX", "252": "LATIN SMALL LETTER U WITH DIAERESIS", "253": "LATIN SMALL LETTER Y WITH ACUTE", "254": "LATIN SMALL LETTER THORN", "255": "LATIN SMALL LETTER Y WITH DIAERESIS", "256": "LATIN CAPITAL LETTER A WITH MACRON", "257": "LATIN SMALL LETTER A WITH MACRON", "258": "LATIN CAPITAL LETTER A WITH BREVE", "259": "LATIN SMALL LETTER A WITH BREVE", "260": "LATIN CAPITAL LETTER A WITH OGONEK", "261": "LATIN SMALL LETTER A WITH OGONEK", "262": "LATIN CAPITAL LETTER C WITH ACUTE", "263": "LATIN SMALL LETTER C WITH ACUTE", "264": "LATIN CAPITAL LETTER C WITH CIRCUMFLEX", "265": "LATIN SMALL LETTER C WITH CIRCUMFLEX", "266": "LATIN CAPITAL LETTER C WITH DOT ABOVE", "267": "LATIN SMALL LETTER C WITH DOT ABOVE", "268": "LATIN CAPITAL LETTER C WITH CARON", "269": "LATIN SMALL LETTER C WITH CARON", "270": "LATIN CAPITAL LETTER D WITH CARON", "271": "LATIN SMALL LETTER D WITH CARON", "272": "LATIN CAPITAL LETTER D WITH STROKE", "273": "LATIN SMALL LETTER D WITH STROKE", "274": "LATIN CAPITAL LETTER E WITH MACRON", "275": "LATIN SMALL LETTER E WITH MACRON", "276": "LATIN CAPITAL LETTER E WITH BREVE", "277": "LATIN SMALL LETTER E WITH BREVE", "278": "LATIN CAPITAL LETTER E WITH DOT ABOVE", "279": "LATIN SMALL LETTER E WITH DOT ABOVE", "280": "LATIN CAPITAL LETTER E WITH OGONEK", "281": "LATIN SMALL LETTER E WITH OGONEK", "282": "LATIN CAPITAL LETTER E WITH CARON", "283": "LATIN SMALL LETTER E WITH CARON", "284": "LATIN CAPITAL LETTER G WITH CIRCUMFLEX", "285": "LATIN SMALL LETTER G WITH CIRCUMFLEX", "286": "LATIN CAPITAL LETTER G WITH BREVE", "287": "LATIN SMALL LETTER G WITH BREVE", "288": "LATIN CAPITAL LETTER G WITH DOT ABOVE", "289": "LATIN SMALL LETTER G WITH DOT ABOVE", "290": "LATIN CAPITAL LETTER G WITH CEDILLA", "291": "LATIN SMALL LETTER G WITH CEDILLA", "292": "LATIN CAPITAL LETTER H WITH CIRCUMFLEX", "293": "LATIN SMALL LETTER H WITH CIRCUMFLEX", "294": "LATIN CAPITAL LETTER H WITH STROKE", "295": "LATIN SMALL LETTER H WITH STROKE", "296": "LATIN CAPITAL LETTER I WITH TILDE", "297": "LATIN SMALL LETTER I WITH TILDE", "298": "LATIN CAPITAL LETTER I WITH MACRON", "299": "LATIN SMALL LETTER I WITH MACRON", "300": "LATIN CAPITAL LETTER I WITH BREVE", "301": "LATIN SMALL LETTER I WITH BREVE", "302": "LATIN CAPITAL LETTER I WITH OGONEK", "303": "LATIN SMALL LETTER I WITH OGONEK", "304": "LATIN CAPITAL LETTER I WITH DOT ABOVE", "305": "LATIN SMALL LETTER DOTLESS I", "306": "LATIN CAPITAL LIGATURE IJ", "307": "LATIN SMALL LIGATURE IJ", "308": "LATIN CAPITAL LETTER J WITH CIRCUMFLEX", "309": "LATIN SMALL LETTER J WITH CIRCUMFLEX", "310": "LATIN CAPITAL LETTER K WITH CEDILLA", "311": "LATIN SMALL LETTER K WITH CEDILLA", "312": "LATIN SMALL LETTER KRA", "313": "LATIN CAPITAL LETTER L WITH ACUTE", "314": "LATIN SMALL LETTER L WITH ACUTE", "315": "LATIN CAPITAL LETTER L WITH CEDILLA", "316": "LATIN SMALL LETTER L WITH CEDILLA", "317": "LATIN CAPITAL LETTER L WITH CARON", "318": "LATIN SMALL LETTER L WITH CARON", "319": "LATIN CAPITAL LETTER L WITH MIDDLE DOT", "320": "LATIN SMALL LETTER L WITH MIDDLE DOT", "321": "LATIN CAPITAL LETTER L WITH STROKE", "322": "LATIN SMALL LETTER L WITH STROKE", "323": "LATIN CAPITAL LETTER N WITH ACUTE", "324": "LATIN SMALL LETTER N WITH ACUTE", "325": "LATIN CAPITAL LETTER N WITH CEDILLA", "326": "LATIN SMALL LETTER N WITH CEDILLA", "327": "LATIN CAPITAL LETTER N WITH CARON", "328": "LATIN SMALL LETTER N WITH CARON", "329": "LATIN SMALL LETTER N PRECEDED BY APOSTROPHE", "330": "LATIN CAPITAL LETTER ENG", "331": "LATIN SMALL LETTER ENG", "332": "LATIN CAPITAL LETTER O WITH MACRON", "333": "LATIN SMALL LETTER O WITH MACRON", "334": "LATIN CAPITAL LETTER O WITH BREVE", "335": "LATIN SMALL LETTER O WITH BREVE", "336": "LATIN CAPITAL LETTER O WITH DOUBLE ACUTE", "337": "LATIN SMALL LETTER O WITH DOUBLE ACUTE", "338": "LATIN CAPITAL LIGATURE OE", "339": "LATIN SMALL LIGATURE OE", "340": "LATIN CAPITAL LETTER R WITH ACUTE", "341": "LATIN SMALL LETTER R WITH ACUTE", "342": "LATIN CAPITAL LETTER R WITH CEDILLA", "343": "LATIN SMALL LETTER R WITH CEDILLA", "344": "LATIN CAPITAL LETTER R WITH CARON", "345": "LATIN SMALL LETTER R WITH CARON", "346": "LATIN CAPITAL LETTER S WITH ACUTE", "347": "LATIN SMALL LETTER S WITH ACUTE", "348": "LATIN CAPITAL LETTER S WITH CIRCUMFLEX", "349": "LATIN SMALL LETTER S WITH CIRCUMFLEX", "350": "LATIN CAPITAL LETTER S WITH CEDILLA", "351": "LATIN SMALL LETTER S WITH CEDILLA", "352": "LATIN CAPITAL LETTER S WITH CARON", "353": "LATIN SMALL LETTER S WITH CARON", "354": "LATIN CAPITAL LETTER T WITH CEDILLA", "355": "LATIN SMALL LETTER T WITH CEDILLA", "356": "LATIN CAPITAL LETTER T WITH CARON", "357": "LATIN SMALL LETTER T WITH CARON", "358": "LATIN CAPITAL LETTER T WITH STROKE", "359": "LATIN SMALL LETTER T WITH STROKE", "360": "LATIN CAPITAL LETTER U WITH TILDE", "361": "LATIN SMALL LETTER U WITH TILDE", "362": "LATIN CAPITAL LETTER U WITH MACRON", "363": "LATIN SMALL LETTER U WITH MACRON", "364": "LATIN CAPITAL LETTER U WITH BREVE", "365": "LATIN SMALL LETTER U WITH BREVE", "366": "LATIN CAPITAL LETTER U WITH RING ABOVE", "367": "LATIN SMALL LETTER U WITH RING ABOVE", "368": "LATIN CAPITAL LETTER U WITH DOUBLE ACUTE", "369": "LATIN SMALL LETTER U WITH DOUBLE ACUTE", "370": "LATIN CAPITAL LETTER U WITH OGONEK", "371": "LATIN SMALL LETTER U WITH OGONEK", "372": "LATIN CAPITAL LETTER W WITH CIRCUMFLEX", "373": "LATIN SMALL LETTER W WITH CIRCUMFLEX", "374": "LATIN CAPITAL LETTER Y WITH CIRCUMFLEX", "375": "LATIN SMALL LETTER Y WITH CIRCUMFLEX", "376": "LATIN CAPITAL LETTER Y WITH DIAERESIS", "377": "LATIN CAPITAL LETTER Z WITH ACUTE", "378": "LATIN SMALL LETTER Z WITH ACUTE", "379": "LATIN CAPITAL LETTER Z WITH DOT ABOVE", "380": "LATIN SMALL LETTER Z WITH DOT ABOVE", "381": "LATIN CAPITAL LETTER Z WITH CARON", "382": "LATIN SMALL LETTER Z WITH CARON", "383": "LATIN SMALL LETTER LONG S", "385": "LATIN CAPITAL LETTER B WITH HOOK", "390": "LATIN CAPITAL LETTER OPEN O", "394": "LATIN CAPITAL LETTER D WITH HOOK", "400": "LATIN CAPITAL LETTER OPEN E", "402": "LATIN SMALL LETTER F WITH HOOK", "408": "LATIN CAPITAL LETTER K WITH HOOK", "409": "LATIN SMALL LETTER K WITH HOOK", "413": "LATIN CAPITAL LETTER N WITH LEFT HOOK", "416": "LATIN CAPITAL LETTER O WITH HORN", "417": "LATIN SMALL LETTER O WITH HORN", "431": "LATIN CAPITAL LETTER U WITH HORN", "432": "LATIN SMALL LETTER U WITH HORN", "435": "LATIN CAPITAL LETTER Y WITH HOOK", "436": "LATIN SMALL LETTER Y WITH HOOK", "461": "LATIN CAPITAL LETTER A WITH CARON", "462": "LATIN SMALL LETTER A WITH CARON", "463": "LATIN CAPITAL LETTER I WITH CARON", "464": "LATIN SMALL LETTER I WITH CARON", "465": "LATIN CAPITAL LETTER O WITH CARON", "466": "LATIN SMALL LETTER O WITH CARON", "467": "LATIN CAPITAL LETTER U WITH CARON", "468": "LATIN SMALL LETTER U WITH CARON", "469": "LATIN CAPITAL LETTER U WITH DIAERESIS AND MACRON", "470": "LATIN SMALL LETTER U WITH DIAERESIS AND MACRON", "471": "LATIN CAPITAL LETTER U WITH DIAERESIS AND ACUTE", "472": "LATIN SMALL LETTER U WITH DIAERESIS AND ACUTE", "473": "LATIN CAPITAL LETTER U WITH DIAERESIS AND CARON", "474": "LATIN SMALL LETTER U WITH DIAERESIS AND CARON", "475": "LATIN CAPITAL LETTER U WITH DIAERESIS AND GRAVE", "476": "LATIN SMALL LETTER U WITH DIAERESIS AND GRAVE", "504": "LATIN CAPITAL LETTER N WITH GRAVE", "505": "LATIN SMALL LETTER N WITH GRAVE", "536": "LATIN CAPITAL LETTER S WITH COMMA BELOW", "537": "LATIN SMALL LETTER S WITH COMMA BELOW", "538": "LATIN CAPITAL LETTER T WITH COMMA BELOW", "539": "LATIN SMALL LETTER T WITH COMMA BELOW", "567": "LATIN SMALL LETTER DOTLESS J", "595": "LATIN SMALL LETTER B WITH HOOK", "596": "LATIN SMALL LETTER OPEN O", "599": "LATIN SMALL LETTER D WITH HOOK", "603": "LATIN SMALL LETTER OPEN E", "626": "LATIN SMALL LETTER N WITH LEFT HOOK", "700": "MODIFIER LETTER APOSTROPHE", "710": "MODIFIER LETTER CIRCUMFLEX ACCENT", "711": "CARON", "728": "BREVE", "729": "DOT ABOVE", "730": "RING ABOVE", "731": "OGONEK", "732": "SMALL TILDE", "733": "DOUBLE ACUTE ACCENT", "884": "GREEK NUMERAL SIGN", "885": "GREEK LOWER NUMERAL SIGN", "890": "GREEK YPOGEGRAMMENI", "894": "GREEK QUESTION MARK", "900": "GREEK TONOS", "901": "GREEK DIALYTIKA TONOS", "902": "GREEK CAPITAL LETTER ALPHA WITH TONOS", "903": "GREEK ANO TELEIA", "904": "GREEK CAPITAL LETTER EPSILON WITH TONOS", "905": "GREEK CAPITAL LETTER ETA WITH TONOS", "906": "GREEK CAPITAL LETTER IOTA WITH TONOS", "908": "GREEK CAPITAL LETTER OMICRON WITH TONOS", "910": "GREEK CAPITAL LETTER UPSILON WITH TONOS", "911": "GREEK CAPITAL LETTER OMEGA WITH TONOS", "912": "GREEK SMALL LETTER IOTA WITH DIALYTIKA AND TONOS", "913": "GREEK CAPITAL LETTER ALPHA", "914": "GREEK CAPITAL LETTER BETA", "915": "GREEK CAPITAL LETTER GAMMA", "916": "GREEK CAPITAL LETTER DELTA", "917": "GREEK CAPITAL LETTER EPSILON", "918": "GREEK CAPITAL LETTER ZETA", "919": "GREEK CAPITAL LETTER ETA", "920": "GREEK CAPITAL LETTER THETA", "921": "GREEK CAPITAL LETTER IOTA", "922": "GREEK CAPITAL LETTER KAPPA", "923": "GREEK CAPITAL LETTER LAMDA", "924": "GREEK CAPITAL LETTER MU", "925": "GREEK CAPITAL LETTER NU", "926": "GREEK CAPITAL LETTER XI", "927": "GREEK CAPITAL LETTER OMICRON", "928": "GREEK CAPITAL LETTER PI", "929": "GREEK CAPITAL LETTER RHO", "931": "GREEK CAPITAL LETTER SIGMA", "932": "GREEK CAPITAL LETTER TAU", "933": "GREEK CAPITAL LETTER UPSILON", "934": "GREEK CAPITAL LETTER PHI", "935": "GREEK CAPITAL LETTER CHI", "936": "GREEK CAPITAL LETTER PSI", "937": "GREEK CAPITAL LETTER OMEGA", "938": "GREEK CAPITAL LETTER IOTA WITH DIALYTIKA", "939": "GREEK CAPITAL LETTER UPSILON WITH DIALYTIKA", "940": "GREEK SMALL LETTER ALPHA WITH TONOS", "941": "GREEK SMALL LETTER EPSILON WITH TONOS", "942": "GREEK SMALL LETTER ETA WITH TONOS", "943": "GREEK SMALL LETTER IOTA WITH TONOS", "944": "GREEK SMALL LETTER UPSILON WITH DIALYTIKA AND TONOS", "945": "GREEK SMALL LETTER ALPHA", "946": "GREEK SMALL LETTER BETA", "947": "GREEK SMALL LETTER GAMMA", "948": "GREEK SMALL LETTER DELTA", "949": "GREEK SMALL LETTER EPSILON", "950": "GREEK SMALL LETTER ZETA", "951": "GREEK SMALL LETTER ETA", "952": "GREEK SMALL LETTER THETA", "953": "GREEK SMALL LETTER IOTA", "954": "GREEK SMALL LETTER KAPPA", "955": "GREEK SMALL LETTER LAMDA", "956": "GREEK SMALL LETTER MU", "957": "GREEK SMALL LETTER NU", "958": "GREEK SMALL LETTER XI", "959": "GREEK SMALL LETTER OMICRON", "960": "GREEK SMALL LETTER PI", "961": "GREEK SMALL LETTER RHO", "962": "GREEK SMALL LETTER FINAL SIGMA", "963": "GREEK SMALL LETTER SIGMA", "964": "GREEK SMALL LETTER TAU", "965": "GREEK SMALL LETTER UPSILON", "966": "GREEK SMALL LETTER PHI", "967": "GREEK SMALL LETTER CHI", "968": "GREEK SMALL LETTER PSI", "969": "GREEK SMALL LETTER OMEGA", "970": "GREEK SMALL LETTER IOTA WITH DIALYTIKA", "971": "GREEK SMALL LETTER UPSILON WITH DIALYTIKA", "972": "GREEK SMALL LETTER OMICRON WITH TONOS", "973": "GREEK SMALL LETTER UPSILON WITH TONOS", "974": "GREEK SMALL LETTER OMEGA WITH TONOS", "975": "GREEK CAPITAL KAI SYMBOL", "983": "GREEK KAI SYMBOL", "1024": "CYRILLIC CAPITAL LETTER IE WITH GRAVE", "1025": "CYRILLIC CAPITAL LETTER IO", "1026": "CYRILLIC CAPITAL LETTER DJE", "1027": "CYRILLIC CAPITAL LETTER GJE", "1028": "CYRILLIC CAPITAL LETTER UKRAINIAN IE", "1029": "CYRILLIC CAPITAL LETTER DZE", "1030": "CYRILLIC CAPITAL LETTER BYELORUSSIAN-UKRAINIAN I", "1031": "CYRILLIC CAPITAL LETTER YI", "1032": "CYRILLIC CAPITAL LETTER JE", "1033": "CYRILLIC CAPITAL LETTER LJE", "1034": "CYRILLIC CAPITAL LETTER NJE", "1035": "CYRILLIC CAPITAL LETTER TSHE", "1036": "CYRILLIC CAPITAL LETTER KJE", "1037": "CYRILLIC CAPITAL LETTER I WITH GRAVE", "1038": "CYRILLIC CAPITAL LETTER SHORT U", "1039": "CYRILLIC CAPITAL LETTER DZHE", "1040": "CYRILLIC CAPITAL LETTER A", "1041": "CYRILLIC CAPITAL LETTER BE", "1042": "CYRILLIC CAPITAL LETTER VE", "1043": "CYRILLIC CAPITAL LETTER GHE", "1044": "CYRILLIC CAPITAL LETTER DE", "1045": "CYRILLIC CAPITAL LETTER IE", "1046": "CYRILLIC CAPITAL LETTER ZHE", "1047": "CYRILLIC CAPITAL LETTER ZE", "1048": "CYRILLIC CAPITAL LETTER I", "1049": "CYRILLIC CAPITAL LETTER SHORT I", "1050": "CYRILLIC CAPITAL LETTER KA", "1051": "CYRILLIC CAPITAL LETTER EL", "1052": "CYRILLIC CAPITAL LETTER EM", "1053": "CYRILLIC CAPITAL LETTER EN", "1054": "CYRILLIC CAPITAL LETTER O", "1055": "CYRILLIC CAPITAL LETTER PE", "1056": "CYRILLIC CAPITAL LETTER ER", "1057": "CYRILLIC CAPITAL LETTER ES", "1058": "CYRILLIC CAPITAL LETTER TE", "1059": "CYRILLIC CAPITAL LETTER U", "1060": "CYRILLIC CAPITAL LETTER EF", "1061": "CYRILLIC CAPITAL LETTER HA", "1062": "CYRILLIC CAPITAL LETTER TSE", "1063": "CYRILLIC CAPITAL LETTER CHE", "1064": "CYRILLIC CAPITAL LETTER SHA", "1065": "CYRILLIC CAPITAL LETTER SHCHA", "1066": "CYRILLIC CAPITAL LETTER HARD SIGN", "1067": "CYRILLIC CAPITAL LETTER YERU", "1068": "CYRILLIC CAPITAL LETTER SOFT SIGN", "1069": "CYRILLIC CAPITAL LETTER E", "1070": "CYRILLIC CAPITAL LETTER YU", "1071": "CYRILLIC CAPITAL LETTER YA", "1072": "CYRILLIC SMALL LETTER A", "1073": "CYRILLIC SMALL LETTER BE", "1074": "CYRILLIC SMALL LETTER VE", "1075": "CYRILLIC SMALL LETTER GHE", "1076": "CYRILLIC SMALL LETTER DE", "1077": "CYRILLIC SMALL LETTER IE", "1078": "CYRILLIC SMALL LETTER ZHE", "1079": "CYRILLIC SMALL LETTER ZE", "1080": "CYRILLIC SMALL LETTER I", "1081": "CYRILLIC SMALL LETTER SHORT I", "1082": "CYRILLIC SMALL LETTER KA", "1083": "CYRILLIC SMALL LETTER EL", "1084": "CYRILLIC SMALL LETTER EM", "1085": "CYRILLIC SMALL LETTER EN", "1086": "CYRILLIC SMALL LETTER O", "1087": "CYRILLIC SMALL LETTER PE", "1088": "CYRILLIC SMALL LETTER ER", "1089": "CYRILLIC SMALL LETTER ES", "1090": "CYRILLIC SMALL LETTER TE", "1091": "CYRILLIC SMALL LETTER U", "1092": "CYRILLIC SMALL LETTER EF", "1093": "CYRILLIC SMALL LETTER HA", "1094": "CYRILLIC SMALL LETTER TSE", "1095": "CYRILLIC SMALL LETTER CHE", "1096": "CYRILLIC SMALL LETTER SHA", "1097": "CYRILLIC SMALL LETTER SHCHA", "1098": "CYRILLIC SMALL LETTER HARD SIGN", "1099": "CYRILLIC SMALL LETTER YERU", "1100": "CYRILLIC SMALL LETTER SOFT SIGN", "1101": "CYRILLIC SMALL LETTER E", "1102": "CYRILLIC SMALL LETTER YU", "1103": "CYRILLIC SMALL LETTER YA", "1104": "CYRILLIC SMALL LETTER IE WITH GRAVE", "1105": "CYRILLIC SMALL LETTER IO", "1106": "CYRILLIC SMALL LETTER DJE", "1107": "CYRILLIC SMALL LETTER GJE", "1108": "CYRILLIC SMALL LETTER UKRAINIAN IE", "1109": "CYRILLIC SMALL LETTER DZE", "1110": "CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I", "1111": "CYRILLIC SMALL LETTER YI", "1112": "CYRILLIC SMALL LETTER JE", "1113": "CYRILLIC SMALL LETTER LJE", "1114": "CYRILLIC SMALL LETTER NJE", "1115": "CYRILLIC SMALL LETTER TSHE", "1116": "CYRILLIC SMALL LETTER KJE", "1117": "CYRILLIC SMALL LETTER I WITH GRAVE", "1118": "CYRILLIC SMALL LETTER SHORT U", "1119": "CYRILLIC SMALL LETTER DZHE", "1168": "CYRILLIC CAPITAL LETTER GHE WITH UPTURN", "1169": "CYRILLIC SMALL LETTER GHE WITH UPTURN", "1170": "CYRILLIC CAPITAL LETTER GHE WITH STROKE", "1171": "CYRILLIC SMALL LETTER GHE WITH STROKE", "1172": "CYRILLIC CAPITAL LETTER GHE WITH MIDDLE HOOK", "1173": "CYRILLIC SMALL LETTER GHE WITH MIDDLE HOOK", "1174": "CYRILLIC CAPITAL LETTER ZHE WITH DESCENDER", "1175": "CYRILLIC SMALL LETTER ZHE WITH DESCENDER", "1176": "CYRILLIC CAPITAL LETTER ZE WITH DESCENDER", "1177": "CYRILLIC SMALL LETTER ZE WITH DESCENDER", "1178": "CYRILLIC CAPITAL LETTER KA WITH DESCENDER", "1179": "CYRILLIC SMALL LETTER KA WITH DESCENDER", "1180": "CYRILLIC CAPITAL LETTER KA WITH VERTICAL STROKE", "1181": "CYRILLIC SMALL LETTER KA WITH VERTICAL STROKE", "1184": "CYRILLIC CAPITAL LETTER BASHKIR KA", "1185": "CYRILLIC SMALL LETTER BASHKIR KA", "1186": "CYRILLIC CAPITAL LETTER EN WITH DESCENDER", "1187": "CYRILLIC SMALL LETTER EN WITH DESCENDER", "1188": "CYRILLIC CAPITAL LIGATURE EN GHE", "1189": "CYRILLIC SMALL LIGATURE EN GHE", "1194": "CYRILLIC CAPITAL LETTER ES WITH DESCENDER", "1195": "CYRILLIC SMALL LETTER ES WITH DESCENDER", "1198": "CYRILLIC CAPITAL LETTER STRAIGHT U", "1199": "CYRILLIC SMALL LETTER STRAIGHT U", "1200": "CYRILLIC CAPITAL LETTER STRAIGHT U WITH STROKE", "1201": "CYRILLIC SMALL LETTER STRAIGHT U WITH STROKE", "1202": "CYRILLIC CAPITAL LETTER HA WITH DESCENDER", "1203": "CYRILLIC SMALL LETTER HA WITH DESCENDER", "1206": "CYRILLIC CAPITAL LETTER CHE WITH DESCENDER", "1207": "CYRILLIC SMALL LETTER CHE WITH DESCENDER", "1208": "CYRILLIC CAPITAL LETTER CHE WITH VERTICAL STROKE", "1209": "CYRILLIC SMALL LETTER CHE WITH VERTICAL STROKE", "1210": "CYRILLIC CAPITAL LETTER SHHA", "1211": "CYRILLIC SMALL LETTER SHHA", "1216": "CYRILLIC LETTER PALOCHKA", "1217": "CYRILLIC CAPITAL LETTER ZHE WITH BREVE", "1218": "CYRILLIC SMALL LETTER ZHE WITH BREVE", "1231": "CYRILLIC SMALL LETTER PALOCHKA", "1232": "CYRILLIC CAPITAL LETTER A WITH BREVE", "1233": "CYRILLIC SMALL LETTER A WITH BREVE", "1234": "CYRILLIC CAPITAL LETTER A WITH DIAERESIS", "1235": "CYRILLIC SMALL LETTER A WITH DIAERESIS", "1236": "CYRILLIC CAPITAL LIGATURE A IE", "1237": "CYRILLIC SMALL LIGATURE A IE", "1238": "CYRILLIC CAPITAL LETTER IE WITH BREVE", "1239": "CYRILLIC SMALL LETTER IE WITH BREVE", "1240": "CYRILLIC CAPITAL LETTER SCHWA", "1241": "CYRILLIC SMALL LETTER SCHWA", "1242": "CYRILLIC CAPITAL LETTER SCHWA WITH DIAERESIS", "1243": "CYRILLIC SMALL LETTER SCHWA WITH DIAERESIS", "1244": "CYRILLIC CAPITAL LETTER ZHE WITH DIAERESIS", "1245": "CYRILLIC SMALL LETTER ZHE WITH DIAERESIS", "1246": "CYRILLIC CAPITAL LETTER ZE WITH DIAERESIS", "1247": "CYRILLIC SMALL LETTER ZE WITH DIAERESIS", "1250": "CYRILLIC CAPITAL LETTER I WITH MACRON", "1251": "CYRILLIC SMALL LETTER I WITH MACRON", "1252": "CYRILLIC CAPITAL LETTER I WITH DIAERESIS", "1253": "CYRILLIC SMALL LETTER I WITH DIAERESIS", "1254": "CYRILLIC CAPITAL LETTER O WITH DIAERESIS", "1255": "CYRILLIC SMALL LETTER O WITH DIAERESIS", "1256": "CYRILLIC CAPITAL LETTER BARRED O", "1257": "CYRILLIC SMALL LETTER BARRED O", "1258": "CYRILLIC CAPITAL LETTER BARRED O WITH DIAERESIS", "1259": "CYRILLIC SMALL LETTER BARRED O WITH DIAERESIS", "1260": "CYRILLIC CAPITAL LETTER E WITH DIAERESIS", "1261": "CYRILLIC SMALL LETTER E WITH DIAERESIS", "1262": "CYRILLIC CAPITAL LETTER U WITH MACRON", "1263": "CYRILLIC SMALL LETTER U WITH MACRON", "1264": "CYRILLIC CAPITAL LETTER U WITH DIAERESIS", "1265": "CYRILLIC SMALL LETTER U WITH DIAERESIS", "1266": "CYRILLIC CAPITAL LETTER U WITH DOUBLE ACUTE", "1267": "CYRILLIC SMALL LETTER U WITH DOUBLE ACUTE", "1268": "CYRILLIC CAPITAL LETTER CHE WITH DIAERESIS", "1269": "CYRILLIC SMALL LETTER CHE WITH DIAERESIS", "1272": "CYRILLIC CAPITAL LETTER YERU WITH DIAERESIS", "1273": "CYRILLIC SMALL LETTER YERU WITH DIAERESIS", "3647": "THAI CURRENCY SYMBOL BAHT", "7482": "MODIFIER LETTER CAPITAL N", "7742": "LATIN CAPITAL LETTER M WITH ACUTE", "7743": "LATIN SMALL LETTER M WITH ACUTE", "7748": "LATIN CAPITAL LETTER N WITH DOT ABOVE", "7749": "LATIN SMALL LETTER N WITH DOT ABOVE", "7778": "LATIN CAPITAL LETTER S WITH DOT BELOW", "7779": "LATIN SMALL LETTER S WITH DOT BELOW", "7808": "LATIN CAPITAL LETTER W WITH GRAVE", "7809": "LATIN SMALL LETTER W WITH GRAVE", "7810": "LATIN CAPITAL LETTER W WITH ACUTE", "7811": "LATIN SMALL LETTER W WITH ACUTE", "7812": "LATIN CAPITAL LETTER W WITH DIAERESIS", "7813": "LATIN SMALL LETTER W WITH DIAERESIS", "7838": "LATIN CAPITAL LETTER SHARP S", "7840": "LATIN CAPITAL LETTER A WITH DOT BELOW", "7841": "LATIN SMALL LETTER A WITH DOT BELOW", "7842": "LATIN CAPITAL LETTER A WITH HOOK ABOVE", "7843": "LATIN SMALL LETTER A WITH HOOK ABOVE", "7844": "LATIN CAPITAL LETTER A WITH CIRCUMFLEX AND ACUTE", "7845": "LATIN SMALL LETTER A WITH CIRCUMFLEX AND ACUTE", "7846": "LATIN CAPITAL LETTER A WITH CIRCUMFLEX AND GRAVE", "7847": "LATIN SMALL LETTER A WITH CIRCUMFLEX AND GRAVE", "7848": "LATIN CAPITAL LETTER A WITH CIRCUMFLEX AND HOOK ABOVE", "7849": "LATIN SMALL LETTER A WITH CIRCUMFLEX AND HOOK ABOVE", "7850": "LATIN CAPITAL LETTER A WITH CIRCUMFLEX AND TILDE", "7851": "LATIN SMALL LETTER A WITH CIRCUMFLEX AND TILDE", "7852": "LATIN CAPITAL LETTER A WITH CIRCUMFLEX AND DOT BELOW", "7853": "LATIN SMALL LETTER A WITH CIRCUMFLEX AND DOT BELOW", "7854": "LATIN CAPITAL LETTER A WITH BREVE AND ACUTE", "7855": "LATIN SMALL LETTER A WITH BREVE AND ACUTE", "7856": "LATIN CAPITAL LETTER A WITH BREVE AND GRAVE", "7857": "LATIN SMALL LETTER A WITH BREVE AND GRAVE", "7858": "LATIN CAPITAL LETTER A WITH BREVE AND HOOK ABOVE", "7859": "LATIN SMALL LETTER A WITH BREVE AND HOOK ABOVE", "7860": "LATIN CAPITAL LETTER A WITH BREVE AND TILDE", "7861": "LATIN SMALL LETTER A WITH BREVE AND TILDE", "7862": "LATIN CAPITAL LETTER A WITH BREVE AND DOT BELOW", "7863": "LATIN SMALL LETTER A WITH BREVE AND DOT BELOW", "7864": "LATIN CAPITAL LETTER E WITH DOT BELOW", "7865": "LATIN SMALL LETTER E WITH DOT BELOW", "7866": "LATIN CAPITAL LETTER E WITH HOOK ABOVE", "7867": "LATIN SMALL LETTER E WITH HOOK ABOVE", "7868": "LATIN CAPITAL LETTER E WITH TILDE", "7869": "LATIN SMALL LETTER E WITH TILDE", "7870": "LATIN CAPITAL LETTER E WITH CIRCUMFLEX AND ACUTE", "7871": "LATIN SMALL LETTER E WITH CIRCUMFLEX AND ACUTE", "7872": "LATIN CAPITAL LETTER E WITH CIRCUMFLEX AND GRAVE", "7873": "LATIN SMALL LETTER E WITH CIRCUMFLEX AND GRAVE", "7874": "LATIN CAPITAL LETTER E WITH CIRCUMFLEX AND HOOK ABOVE", "7875": "LATIN SMALL LETTER E WITH CIRCUMFLEX AND HOOK ABOVE", "7876": "LATIN CAPITAL LETTER E WITH CIRCUMFLEX AND TILDE", "7877": "LATIN SMALL LETTER E WITH CIRCUMFLEX AND TILDE", "7878": "LATIN CAPITAL LETTER E WITH CIRCUMFLEX AND DOT BELOW", "7879": "LATIN SMALL LETTER E WITH CIRCUMFLEX AND DOT BELOW", "7880": "LATIN CAPITAL LETTER I WITH HOOK ABOVE", "7881": "LATIN SMALL LETTER I WITH HOOK ABOVE", "7882": "LATIN CAPITAL LETTER I WITH DOT BELOW", "7883": "LATIN SMALL LETTER I WITH DOT BELOW", "7884": "LATIN CAPITAL LETTER O WITH DOT BELOW", "7885": "LATIN SMALL LETTER O WITH DOT BELOW", "7886": "LATIN CAPITAL LETTER O WITH HOOK ABOVE", "7887": "LATIN SMALL LETTER O WITH HOOK ABOVE", "7888": "LATIN CAPITAL LETTER O WITH CIRCUMFLEX AND ACUTE", "7889": "LATIN SMALL LETTER O WITH CIRCUMFLEX AND ACUTE", "7890": "LATIN CAPITAL LETTER O WITH CIRCUMFLEX AND GRAVE", "7891": "LATIN SMALL LETTER O WITH CIRCUMFLEX AND GRAVE", "7892": "LATIN CAPITAL LETTER O WITH CIRCUMFLEX AND HOOK ABOVE", "7893": "LATIN SMALL LETTER O WITH CIRCUMFLEX AND HOOK ABOVE", "7894": "LATIN CAPITAL LETTER O WITH CIRCUMFLEX AND TILDE", "7895": "LATIN SMALL LETTER O WITH CIRCUMFLEX AND TILDE", "7896": "LATIN CAPITAL LETTER O WITH CIRCUMFLEX AND DOT BELOW", "7897": "LATIN SMALL LETTER O WITH CIRCUMFLEX AND DOT BELOW", "7898": "LATIN CAPITAL LETTER O WITH HORN AND ACUTE", "7899": "LATIN SMALL LETTER O WITH HORN AND ACUTE", "7900": "LATIN CAPITAL LETTER O WITH HORN AND GRAVE", "7901": "LATIN SMALL LETTER O WITH HORN AND GRAVE", "7902": "LATIN CAPITAL LETTER O WITH HORN AND HOOK ABOVE", "7903": "LATIN SMALL LETTER O WITH HORN AND HOOK ABOVE", "7904": "LATIN CAPITAL LETTER O WITH HORN AND TILDE", "7905": "LATIN SMALL LETTER O WITH HORN AND TILDE", "7906": "LATIN CAPITAL LETTER O WITH HORN AND DOT BELOW", "7907": "LATIN SMALL LETTER O WITH HORN AND DOT BELOW", "7908": "LATIN CAPITAL LETTER U WITH DOT BELOW", "7909": "LATIN SMALL LETTER U WITH DOT BELOW", "7910": "LATIN CAPITAL LETTER U WITH HOOK ABOVE", "7911": "LATIN SMALL LETTER U WITH HOOK ABOVE", "7912": "LATIN CAPITAL LETTER U WITH HORN AND ACUTE", "7913": "LATIN SMALL LETTER U WITH HORN AND ACUTE", "7914": "LATIN CAPITAL LETTER U WITH HORN AND GRAVE", "7915": "LATIN SMALL LETTER U WITH HORN AND GRAVE", "7916": "LATIN CAPITAL LETTER U WITH HORN AND HOOK ABOVE", "7917": "LATIN SMALL LETTER U WITH HORN AND HOOK ABOVE", "7918": "LATIN CAPITAL LETTER U WITH HORN AND TILDE", "7919": "LATIN SMALL LETTER U WITH HORN AND TILDE", "7920": "LATIN CAPITAL LETTER U WITH HORN AND DOT BELOW", "7921": "LATIN SMALL LETTER U WITH HORN AND DOT BELOW", "7922": "LATIN CAPITAL LETTER Y WITH GRAVE", "7923": "LATIN SMALL LETTER Y WITH GRAVE", "7924": "LATIN CAPITAL LETTER Y WITH DOT BELOW", "7925": "LATIN SMALL LETTER Y WITH DOT BELOW", "7926": "LATIN CAPITAL LETTER Y WITH HOOK ABOVE", "7927": "LATIN SMALL LETTER Y WITH HOOK ABOVE", "7928": "LATIN CAPITAL LETTER Y WITH TILDE", "7929": "LATIN SMALL LETTER Y WITH TILDE", "7936": "GREEK SMALL LETTER ALPHA WITH PSILI", "7937": "GREEK SMALL LETTER ALPHA WITH DASIA", "7938": "GREEK SMALL LETTER ALPHA WITH PSILI AND VARIA", "7939": "GREEK SMALL LETTER ALPHA WITH DASIA AND VARIA", "7940": "GREEK SMALL LETTER ALPHA WITH PSILI AND OXIA", "7941": "GREEK SMALL LETTER ALPHA WITH DASIA AND OXIA", "7942": "GREEK SMALL LETTER ALPHA WITH PSILI AND PERISPOMENI", "7943": "GREEK SMALL LETTER ALPHA WITH DASIA AND PERISPOMENI", "7944": "GREEK CAPITAL LETTER ALPHA WITH PSILI", "7945": "GREEK CAPITAL LETTER ALPHA WITH DASIA", "7946": "GREEK CAPITAL LETTER ALPHA WITH PSILI AND VARIA", "7947": "GREEK CAPITAL LETTER ALPHA WITH DASIA AND VARIA", "7948": "GREEK CAPITAL LETTER ALPHA WITH PSILI AND OXIA", "7949": "GREEK CAPITAL LETTER ALPHA WITH DASIA AND OXIA", "7950": "GREEK CAPITAL LETTER ALPHA WITH PSILI AND PERISPOMENI", "7951": "GREEK CAPITAL LETTER ALPHA WITH DASIA AND PERISPOMENI", "7952": "GREEK SMALL LETTER EPSILON WITH PSILI", "7953": "GREEK SMALL LETTER EPSILON WITH DASIA", "7954": "GREEK SMALL LETTER EPSILON WITH PSILI AND VARIA", "7955": "GREEK SMALL LETTER EPSILON WITH DASIA AND VARIA", "7956": "GREEK SMALL LETTER EPSILON WITH PSILI AND OXIA", "7957": "GREEK SMALL LETTER EPSILON WITH DASIA AND OXIA", "7960": "GREEK CAPITAL LETTER EPSILON WITH PSILI", "7961": "GREEK CAPITAL LETTER EPSILON WITH DASIA", "7962": "GREEK CAPITAL LETTER EPSILON WITH PSILI AND VARIA", "7963": "GREEK CAPITAL LETTER EPSILON WITH DASIA AND VARIA", "7964": "GREEK CAPITAL LETTER EPSILON WITH PSILI AND OXIA", "7965": "GREEK CAPITAL LETTER EPSILON WITH DASIA AND OXIA", "7968": "GREEK SMALL LETTER ETA WITH PSILI", "7969": "GREEK SMALL LETTER ETA WITH DASIA", "7970": "GREEK SMALL LETTER ETA WITH PSILI AND VARIA", "7971": "GREEK SMALL LETTER ETA WITH DASIA AND VARIA", "7972": "GREEK SMALL LETTER ETA WITH PSILI AND OXIA", "7973": "GREEK SMALL LETTER ETA WITH DASIA AND OXIA", "7974": "GREEK SMALL LETTER ETA WITH PSILI AND PERISPOMENI", "7975": "GREEK SMALL LETTER ETA WITH DASIA AND PERISPOMENI", "7976": "GREEK CAPITAL LETTER ETA WITH PSILI", "7977": "GREEK CAPITAL LETTER ETA WITH DASIA", "7978": "GREEK CAPITAL LETTER ETA WITH PSILI AND VARIA", "7979": "GREEK CAPITAL LETTER ETA WITH DASIA AND VARIA", "7980": "GREEK CAPITAL LETTER ETA WITH PSILI AND OXIA", "7981": "GREEK CAPITAL LETTER ETA WITH DASIA AND OXIA", "7982": "GREEK CAPITAL LETTER ETA WITH PSILI AND PERISPOMENI", "7983": "GREEK CAPITAL LETTER ETA WITH DASIA AND PERISPOMENI", "7984": "GREEK SMALL LETTER IOTA WITH PSILI", "7985": "GREEK SMALL LETTER IOTA WITH DASIA", "7986": "GREEK SMALL LETTER IOTA WITH PSILI AND VARIA", "7987": "GREEK SMALL LETTER IOTA WITH DASIA AND VARIA", "7988": "GREEK SMALL LETTER IOTA WITH PSILI AND OXIA", "7989": "GREEK SMALL LETTER IOTA WITH DASIA AND OXIA", "7990": "GREEK SMALL LETTER IOTA WITH PSILI AND PERISPOMENI", "7991": "GREEK SMALL LETTER IOTA WITH DASIA AND PERISPOMENI", "7992": "GREEK CAPITAL LETTER IOTA WITH PSILI", "7993": "GREEK CAPITAL LETTER IOTA WITH DASIA", "7994": "GREEK CAPITAL LETTER IOTA WITH PSILI AND VARIA", "7995": "GREEK CAPITAL LETTER IOTA WITH DASIA AND VARIA", "7996": "GREEK CAPITAL LETTER IOTA WITH PSILI AND OXIA", "7997": "GREEK CAPITAL LETTER IOTA WITH DASIA AND OXIA", "7998": "GREEK CAPITAL LETTER IOTA WITH PSILI AND PERISPOMENI", "7999": "GREEK CAPITAL LETTER IOTA WITH DASIA AND PERISPOMENI", "8000": "GREEK SMALL LETTER OMICRON WITH PSILI", "8001": "GREEK SMALL LETTER OMICRON WITH DASIA", "8002": "GREEK SMALL LETTER OMICRON WITH PSILI AND VARIA", "8003": "GREEK SMALL LETTER OMICRON WITH DASIA AND VARIA", "8004": "GREEK SMALL LETTER OMICRON WITH PSILI AND OXIA", "8005": "GREEK SMALL LETTER OMICRON WITH DASIA AND OXIA", "8008": "GREEK CAPITAL LETTER OMICRON WITH PSILI", "8009": "GREEK CAPITAL LETTER OMICRON WITH DASIA", "8010": "GREEK CAPITAL LETTER OMICRON WITH PSILI AND VARIA", "8011": "GREEK CAPITAL LETTER OMICRON WITH DASIA AND VARIA", "8012": "GREEK CAPITAL LETTER OMICRON WITH PSILI AND OXIA", "8013": "GREEK CAPITAL LETTER OMICRON WITH DASIA AND OXIA", "8016": "GREEK SMALL LETTER UPSILON WITH PSILI", "8017": "GREEK SMALL LETTER UPSILON WITH DASIA", "8018": "GREEK SMALL LETTER UPSILON WITH PSILI AND VARIA", "8019": "GREEK SMALL LETTER UPSILON WITH DASIA AND VARIA", "8020": "GREEK SMALL LETTER UPSILON WITH PSILI AND OXIA", "8021": "GREEK SMALL LETTER UPSILON WITH DASIA AND OXIA", "8022": "GREEK SMALL LETTER UPSILON WITH PSILI AND PERISPOMENI", "8023": "GREEK SMALL LETTER UPSILON WITH DASIA AND PERISPOMENI", "8025": "GREEK CAPITAL LETTER UPSILON WITH DASIA", "8027": "GREEK CAPITAL LETTER UPSILON WITH DASIA AND VARIA", "8029": "GREEK CAPITAL LETTER UPSILON WITH DASIA AND OXIA", "8031": "GREEK CAPITAL LETTER UPSILON WITH DASIA AND PERISPOMENI", "8032": "GREEK SMALL LETTER OMEGA WITH PSILI", "8033": "GREEK SMALL LETTER OMEGA WITH DASIA", "8034": "GREEK SMALL LETTER OMEGA WITH PSILI AND VARIA", "8035": "GREEK SMALL LETTER OMEGA WITH DASIA AND VARIA", "8036": "GREEK SMALL LETTER OMEGA WITH PSILI AND OXIA", "8037": "GREEK SMALL LETTER OMEGA WITH DASIA AND OXIA", "8038": "GREEK SMALL LETTER OMEGA WITH PSILI AND PERISPOMENI", "8039": "GREEK SMALL LETTER OMEGA WITH DASIA AND PERISPOMENI", "8040": "GREEK CAPITAL LETTER OMEGA WITH PSILI", "8041": "GREEK CAPITAL LETTER OMEGA WITH DASIA", "8042": "GREEK CAPITAL LETTER OMEGA WITH PSILI AND VARIA", "8043": "GREEK CAPITAL LETTER OMEGA WITH DASIA AND VARIA", "8044": "GREEK CAPITAL LETTER OMEGA WITH PSILI AND OXIA", "8045": "GREEK CAPITAL LETTER OMEGA WITH DASIA AND OXIA", "8046": "GREEK CAPITAL LETTER OMEGA WITH PSILI AND PERISPOMENI", "8047": "GREEK CAPITAL LETTER OMEGA WITH DASIA AND PERISPOMENI", "8048": "GREEK SMALL LETTER ALPHA WITH VARIA", "8049": "GREEK SMALL LETTER ALPHA WITH OXIA", "8050": "GREEK SMALL LETTER EPSILON WITH VARIA", "8051": "GREEK SMALL LETTER EPSILON WITH OXIA", "8052": "GREEK SMALL LETTER ETA WITH VARIA", "8053": "GREEK SMALL LETTER ETA WITH OXIA", "8054": "GREEK SMALL LETTER IOTA WITH VARIA", "8055": "GREEK SMALL LETTER IOTA WITH OXIA", "8056": "GREEK SMALL LETTER OMICRON WITH VARIA", "8057": "GREEK SMALL LETTER OMICRON WITH OXIA", "8058": "GREEK SMALL LETTER UPSILON WITH VARIA", "8059": "GREEK SMALL LETTER UPSILON WITH OXIA", "8060": "GREEK SMALL LETTER OMEGA WITH VARIA", "8061": "GREEK SMALL LETTER OMEGA WITH OXIA", "8064": "GREEK SMALL LETTER ALPHA WITH PSILI AND YPOGEGRAMMENI", "8065": "GREEK SMALL LETTER ALPHA WITH DASIA AND YPOGEGRAMMENI", "8066": "GREEK SMALL LETTER ALPHA WITH PSILI AND VARIA AND YPOGEGRAMMENI", "8067": "GREEK SMALL LETTER ALPHA WITH DASIA AND VARIA AND YPOGEGRAMMENI", "8068": "GREEK SMALL LETTER ALPHA WITH PSILI AND OXIA AND YPOGEGRAMMENI", "8069": "GREEK SMALL LETTER ALPHA WITH DASIA AND OXIA AND YPOGEGRAMMENI", "8070": "GREEK SMALL LETTER ALPHA WITH PSILI AND PERISPOMENI AND YPOGEGRAMMENI", "8071": "GREEK SMALL LETTER ALPHA WITH DASIA AND PERISPOMENI AND YPOGEGRAMMENI", "8072": "GREEK CAPITAL LETTER ALPHA WITH PSILI AND PROSGEGRAMMENI", "8073": "GREEK CAPITAL LETTER ALPHA WITH DASIA AND PROSGEGRAMMENI", "8074": "GREEK CAPITAL LETTER ALPHA WITH PSILI AND VARIA AND PROSGEGRAMMENI", "8075": "GREEK CAPITAL LETTER ALPHA WITH DASIA AND VARIA AND PROSGEGRAMMENI", "8076": "GREEK CAPITAL LETTER ALPHA WITH PSILI AND OXIA AND PROSGEGRAMMENI", "8077": "GREEK CAPITAL LETTER ALPHA WITH DASIA AND OXIA AND PROSGEGRAMMENI", "8078": "GREEK CAPITAL LETTER ALPHA WITH PSILI AND PERISPOMENI AND PROSGEGRAMMENI", "8079": "GREEK CAPITAL LETTER ALPHA WITH DASIA AND PERISPOMENI AND PROSGEGRAMMENI", "8080": "GREEK SMALL LETTER ETA WITH PSILI AND YPOGEGRAMMENI", "8081": "GREEK SMALL LETTER ETA WITH DASIA AND YPOGEGRAMMENI", "8082": "GREEK SMALL LETTER ETA WITH PSILI AND VARIA AND YPOGEGRAMMENI", "8083": "GREEK SMALL LETTER ETA WITH DASIA AND VARIA AND YPOGEGRAMMENI", "8084": "GREEK SMALL LETTER ETA WITH PSILI AND OXIA AND YPOGEGRAMMENI", "8085": "GREEK SMALL LETTER ETA WITH DASIA AND OXIA AND YPOGEGRAMMENI", "8086": "GREEK SMALL LETTER ETA WITH PSILI AND PERISPOMENI AND YPOGEGRAMMENI", "8087": "GREEK SMALL LETTER ETA WITH DASIA AND PERISPOMENI AND YPOGEGRAMMENI", "8088": "GREEK CAPITAL LETTER ETA WITH PSILI AND PROSGEGRAMMENI", "8089": "GREEK CAPITAL LETTER ETA WITH DASIA AND PROSGEGRAMMENI", "8090": "GREEK CAPITAL LETTER ETA WITH PSILI AND VARIA AND PROSGEGRAMMENI", "8091": "GREEK CAPITAL LETTER ETA WITH DASIA AND VARIA AND PROSGEGRAMMENI", "8092": "GREEK CAPITAL LETTER ETA WITH PSILI AND OXIA AND PROSGEGRAMMENI", "8093": "GREEK CAPITAL LETTER ETA WITH DASIA AND OXIA AND PROSGEGRAMMENI", "8094": "GREEK CAPITAL LETTER ETA WITH PSILI AND PERISPOMENI AND PROSGEGRAMMENI", "8095": "GREEK CAPITAL LETTER ETA WITH DASIA AND PERISPOMENI AND PROSGEGRAMMENI", "8096": "GREEK SMALL LETTER OMEGA WITH PSILI AND YPOGEGRAMMENI", "8097": "GREEK SMALL LETTER OMEGA WITH DASIA AND YPOGEGRAMMENI", "8098": "GREEK SMALL LETTER OMEGA WITH PSILI AND VARIA AND YPOGEGRAMMENI", "8099": "GREEK SMALL LETTER OMEGA WITH DASIA AND VARIA AND YPOGEGRAMMENI", "8100": "GREEK SMALL LETTER OMEGA WITH PSILI AND OXIA AND YPOGEGRAMMENI", "8101": "GREEK SMALL LETTER OMEGA WITH DASIA AND OXIA AND YPOGEGRAMMENI", "8102": "GREEK SMALL LETTER OMEGA WITH PSILI AND PERISPOMENI AND YPOGEGRAMMENI", "8103": "GREEK SMALL LETTER OMEGA WITH DASIA AND PERISPOMENI AND YPOGEGRAMMENI", "8104": "GREEK CAPITAL LETTER OMEGA WITH PSILI AND PROSGEGRAMMENI", "8105": "GREEK CAPITAL LETTER OMEGA WITH DASIA AND PROSGEGRAMMENI", "8106": "GREEK CAPITAL LETTER OMEGA WITH PSILI AND VARIA AND PROSGEGRAMMENI", "8107": "GREEK CAPITAL LETTER OMEGA WITH DASIA AND VARIA AND PROSGEGRAMMENI", "8108": "GREEK CAPITAL LETTER OMEGA WITH PSILI AND OXIA AND PROSGEGRAMMENI", "8109": "GREEK CAPITAL LETTER OMEGA WITH DASIA AND OXIA AND PROSGEGRAMMENI", "8110": "GREEK CAPITAL LETTER OMEGA WITH PSILI AND PERISPOMENI AND PROSGEGRAMMENI", "8111": "GREEK CAPITAL LETTER OMEGA WITH DASIA AND PERISPOMENI AND PROSGEGRAMMENI", "8112": "GREEK SMALL LETTER ALPHA WITH VRACHY", "8113": "GREEK SMALL LETTER ALPHA WITH MACRON", "8114": "GREEK SMALL LETTER ALPHA WITH VARIA AND YPOGEGRAMMENI", "8115": "GREEK SMALL LETTER ALPHA WITH YPOGEGRAMMENI", "8116": "GREEK SMALL LETTER ALPHA WITH OXIA AND YPOGEGRAMMENI", "8118": "GREEK SMALL LETTER ALPHA WITH PERISPOMENI", "8119": "GREEK SMALL LETTER ALPHA WITH PERISPOMENI AND YPOGEGRAMMENI", "8120": "GREEK CAPITAL LETTER ALPHA WITH VRACHY", "8121": "GREEK CAPITAL LETTER ALPHA WITH MACRON", "8122": "GREEK CAPITAL LETTER ALPHA WITH VARIA", "8123": "GREEK CAPITAL LETTER ALPHA WITH OXIA", "8124": "GREEK CAPITAL LETTER ALPHA WITH PROSGEGRAMMENI", "8125": "GREEK KORONIS", "8126": "GREEK PROSGEGRAMMENI", "8127": "GREEK PSILI", "8128": "GREEK PERISPOMENI", "8129": "GREEK DIALYTIKA AND PERISPOMENI", "8130": "GREEK SMALL LETTER ETA WITH VARIA AND YPOGEGRAMMENI", "8131": "GREEK SMALL LETTER ETA WITH YPOGEGRAMMENI", "8132": "GREEK SMALL LETTER ETA WITH OXIA AND YPOGEGRAMMENI", "8134": "GREEK SMALL LETTER ETA WITH PERISPOMENI", "8135": "GREEK SMALL LETTER ETA WITH PERISPOMENI AND YPOGEGRAMMENI", "8136": "GREEK CAPITAL LETTER EPSILON WITH VARIA", "8137": "GREEK CAPITAL LETTER EPSILON WITH OXIA", "8138": "GREEK CAPITAL LETTER ETA WITH VARIA", "8139": "GREEK CAPITAL LETTER ETA WITH OXIA", "8140": "GREEK CAPITAL LETTER ETA WITH PROSGEGRAMMENI", "8141": "GREEK PSILI AND VARIA", "8142": "GREEK PSILI AND OXIA", "8143": "GREEK PSILI AND PERISPOMENI", "8144": "GREEK SMALL LETTER IOTA WITH VRACHY", "8145": "GREEK SMALL LETTER IOTA WITH MACRON", "8146": "GREEK SMALL LETTER IOTA WITH DIALYTIKA AND VARIA", "8147": "GREEK SMALL LETTER IOTA WITH DIALYTIKA AND OXIA", "8150": "GREEK SMALL LETTER IOTA WITH PERISPOMENI", "8151": "GREEK SMALL LETTER IOTA WITH DIALYTIKA AND PERISPOMENI", "8152": "GREEK CAPITAL LETTER IOTA WITH VRACHY", "8153": "GREEK CAPITAL LETTER IOTA WITH MACRON", "8154": "GREEK CAPITAL LETTER IOTA WITH VARIA", "8155": "GREEK CAPITAL LETTER IOTA WITH OXIA", "8157": "GREEK DASIA AND VARIA", "8158": "GREEK DASIA AND OXIA", "8159": "GREEK DASIA AND PERISPOMENI", "8160": "GREEK SMALL LETTER UPSILON WITH VRACHY", "8161": "GREEK SMALL LETTER UPSILON WITH MACRON", "8162": "GREEK SMALL LETTER UPSILON WITH DIALYTIKA AND VARIA", "8163": "GREEK SMALL LETTER UPSILON WITH DIALYTIKA AND OXIA", "8164": "GREEK SMALL LETTER RHO WITH PSILI", "8165": "GREEK SMALL LETTER RHO WITH DASIA", "8166": "GREEK SMALL LETTER UPSILON WITH PERISPOMENI", "8167": "GREEK SMALL LETTER UPSILON WITH DIALYTIKA AND PERISPOMENI", "8168": "GREEK CAPITAL LETTER UPSILON WITH VRACHY", "8169": "GREEK CAPITAL LETTER UPSILON WITH MACRON", "8170": "GREEK CAPITAL LETTER UPSILON WITH VARIA", "8171": "GREEK CAPITAL LETTER UPSILON WITH OXIA", "8172": "GREEK CAPITAL LETTER RHO WITH DASIA", "8173": "GREEK DIALYTIKA AND VARIA", "8174": "GREEK DIALYTIKA AND OXIA", "8175": "GREEK VARIA", "8178": "GREEK SMALL LETTER OMEGA WITH VARIA AND YPOGEGRAMMENI", "8179": "GREEK SMALL LETTER OMEGA WITH YPOGEGRAMMENI", "8180": "GREEK SMALL LETTER OMEGA WITH OXIA AND YPOGEGRAMMENI", "8182": "GREEK SMALL LETTER OMEGA WITH PERISPOMENI", "8183": "GREEK SMALL LETTER OMEGA WITH PERISPOMENI AND YPOGEGRAMMENI", "8184": "GREEK CAPITAL LETTER OMICRON WITH VARIA", "8185": "GREEK CAPITAL LETTER OMICRON WITH OXIA", "8186": "GREEK CAPITAL LETTER OMEGA WITH VARIA", "8187": "GREEK CAPITAL LETTER OMEGA WITH OXIA", "8188": "GREEK CAPITAL LETTER OMEGA WITH PROSGEGRAMMENI", "8189": "GREEK OXIA", "8190": "GREEK DASIA", "8208": "HYPHEN", "8209": "NON-BREAKING HYPHEN", "8211": "EN DASH", "8212": "EM DASH", "8213": "HORIZONTAL BAR", "8214": "DOUBLE VERTICAL LINE", "8216": "LEFT SINGLE QUOTATION MARK", "8217": "RIGHT SINGLE QUOTATION MARK", "8218": "SINGLE LOW-9 QUOTATION MARK", "8220": "LEFT DOUBLE QUOTATION MARK", "8221": "RIGHT DOUBLE QUOTATION MARK", "8222": "DOUBLE LOW-9 QUOTATION MARK", "8224": "DAGGER", "8225": "DOUBLE DAGGER", "8226": "BULLET", "8230": "HORIZONTAL ELLIPSIS", "8240": "PER MILLE SIGN", "8242": "PRIME", "8243": "DOUBLE PRIME", "8249": "SINGLE LEFT-POINTING ANGLE QUOTATION MARK", "8250": "SINGLE RIGHT-POINTING ANGLE QUOTATION MARK", "8260": "FRACTION SLASH", "8304": "SUPERSCRIPT ZERO", "8308": "SUPERSCRIPT FOUR", "8309": "SUPERSCRIPT FIVE", "8310": "SUPERSCRIPT SIX", "8311": "SUPERSCRIPT SEVEN", "8312": "SUPERSCRIPT EIGHT", "8313": "SUPERSCRIPT NINE", "8319": "SUPERSCRIPT LATIN SMALL LETTER N", "8320": "SUBSCRIPT ZERO", "8321": "SUBSCRIPT ONE", "8322": "SUBSCRIPT TWO", "8323": "SUBSCRIPT THREE", "8324": "SUBSCRIPT FOUR", "8325": "SUBSCRIPT FIVE", "8326": "SUBSCRIPT SIX", "8327": "SUBSCRIPT SEVEN", "8328": "SUBSCRIPT EIGHT", "8329": "SUBSCRIPT NINE", "8353": "COLON SIGN", "8358": "NAIRA SIGN", "8360": "RUPEE SIGN", "8361": "WON SIGN", "8362": "NEW SHEQEL SIGN", "8363": "DONG SIGN", "8364": "EURO SIGN", "8365": "KIP SIGN", "8366": "TUGRIK SIGN", "8369": "PESO SIGN", "8370": "GUARANI SIGN", "8372": "HRYVNIA SIGN", "8373": "CEDI SIGN", "8376": "TENGE SIGN", "8377": "INDIAN RUPEE SIGN", "8378": "TURKISH LIRA SIGN", "8380": "MANAT SIGN", "8381": "RUBLE SIGN", "8382": "LARI SIGN", "8383": "BITCOIN SIGN", "8451": "DEGREE CELSIUS", "8457": "DEGREE FAHRENHEIT", "8467": "SCRIPT SMALL L", "8470": "NUMERO SIGN", "8482": "TRADE MARK SIGN", "8486": "OHM SIGN", "8494": "ESTIMATED SYMBOL", "8531": "VULGAR FRACTION ONE THIRD", "8532": "VULGAR FRACTION TWO THIRDS", "8539": "VULGAR FRACTION ONE EIGHTH", "8540": "VULGAR FRACTION THREE EIGHTHS", "8541": "VULGAR FRACTION FIVE EIGHTHS", "8542": "VULGAR FRACTION SEVEN EIGHTHS", "8592": "LEFTWARDS ARROW", "8593": "UPWARDS ARROW", "8594": "RIGHTWARDS ARROW", "8595": "DOWNWARDS ARROW", "8596": "LEFT RIGHT ARROW", "8597": "UP DOWN ARROW", "8598": "NORTH WEST ARROW", "8599": "NORTH EAST ARROW", "8600": "SOUTH EAST ARROW", "8601": "SOUTH WEST ARROW", "8706": "PARTIAL DIFFERENTIAL", "8709": "EMPTY SET", "8710": "INCREMENT", "8719": "N-ARY PRODUCT", "8721": "N-ARY SUMMATION", "8722": "MINUS SIGN", "8729": "BULLET OPERATOR", "8730": "SQUARE ROOT", "8734": "INFINITY", "8747": "INTEGRAL", "8776": "ALMOST EQUAL TO", "8800": "NOT EQUAL TO", "8804": "LESS-THAN OR EQUAL TO", "8805": "GREATER-THAN OR EQUAL TO", "8960": "DIAMETER SIGN", "9401": "CIRCLED LATIN CAPITAL LETTER D", "9632": "BLACK SQUARE", "9633": "WHITE SQUARE", "9642": "BLACK SMALL SQUARE", "9643": "WHITE SMALL SQUARE", "9650": "BLACK UP-POINTING TRIANGLE", "9651": "WHITE UP-POINTING TRIANGLE", "9652": "BLACK UP-POINTING SMALL TRIANGLE", "9653": "WHITE UP-POINTING SMALL TRIANGLE", "9654": "BLACK RIGHT-POINTING TRIANGLE", "9655": "WHITE RIGHT-POINTING TRIANGLE", "9656": "BLACK RIGHT-POINTING SMALL TRIANGLE", "9657": "WHITE RIGHT-POINTING SMALL TRIANGLE", "9660": "BLACK DOWN-POINTING TRIANGLE", "9661": "WHITE DOWN-POINTING TRIANGLE", "9662": "BLACK DOWN-POINTING SMALL TRIANGLE", "9663": "WHITE DOWN-POINTING SMALL TRIANGLE", "9664": "BLACK LEFT-POINTING TRIANGLE", "9665": "WHITE LEFT-POINTING TRIANGLE", "9666": "BLACK LEFT-POINTING SMALL TRIANGLE", "9667": "WHITE LEFT-POINTING SMALL TRIANGLE", "9670": "BLACK DIAMOND", "9671": "WHITE DIAMOND", "9674": "LOZENGE", "9675": "WHITE CIRCLE", "9676": "DOTTED CIRCLE", "9679": "BLACK CIRCLE", "9702": "WHITE BULLET", "10003": "CHECK MARK", "10007": "BALLOT X", "10216": "MATHEMATICAL LEFT ANGLE BRACKET", "10217": "MATHEMATICAL RIGHT ANGLE BRACKET"};
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hex = cp => "U+" + cp.toString(16).toUpperCase().padStart(4, "0");
+let weight = 700, current = 65, isItalic = false, isVF = false;
+const otState = {tnum: false, zero: false, ss01: false, frac: false, ordn: false, sups: false, subs: false};
+const nearestWName = w => W.reduce((best, x) => Math.abs(x[0] - w) < Math.abs(best[0] - w) ? x : best, W[3])[1];
+
+$("weights").innerHTML =
+  W.map(([w, n]) => `<button type="button" data-w="${w}" aria-pressed="false">${n}<span>${w}</span></button>`).join("") +
+  `<span class="sep" aria-hidden="true"></span>` +
+  `<button type="button" class="feat" id="btnItalic" data-feat="italic" aria-pressed="false">Italic<span>10°</span></button>` +
+  `<button type="button" class="feat" data-ot="tnum" aria-pressed="false">tnum<span>tabular</span></button>` +
+  `<button type="button" class="feat" data-ot="zero" aria-pressed="false">zero<span>0̸</span></button>` +
+  `<button type="button" class="feat" data-ot="ss01" aria-pressed="false">ss01<span>0·</span></button>` +
+  `<button type="button" class="feat" data-ot="frac" aria-pressed="false">frac<span>⅜</span></button>` +
+  `<button type="button" class="feat" data-ot="ordn" aria-pressed="false">ordn<span>1ª</span></button>` +
+  `<button type="button" class="feat" data-ot="sups" aria-pressed="false">sups<span>X²</span></button>` +
+  `<button type="button" class="feat" data-ot="subs" aria-pressed="false">subs<span>X₂</span></button>`;
+$("water").innerHTML = W.map(([w, n]) => `<div style="font-weight:${w}"><small>${n}</small><span class="wt"></span></div>`).join("");
+$("wshow").innerHTML = W.map(([w, n]) => `<div><small><b>${n}</b>${w}</small><span style="font-weight:${w}">ELEVATE THE HAZE</span></div>`).join("");
+// hero: size the wordmark to the full width (uniwidth: the same at every weight)
+// fit the wordmark by its ink, not its text box: the first E's left edge and the last E's right edge
+// land exactly on the page padding. The rendered width comes from the page (so kerning counts);
+// canvas only supplies the two side bearings.
+const fitMega = () => {
+  const mega = $("mega"), sp = mega.firstElementChild;
+  const ctx = (fitMega.c ||= document.createElement("canvas").getContext("2d"));
+  ctx.font = '700 1000px "DX"';
+  const first = sp.textContent[0], last = sp.textContent.at(-1);
+  // side bearings from the outline data (canvas ink boxes are not exact), as a share of the advance
+  const side = ch => {
+    const data = M.weights.Bold[M.cmap[ch.codePointAt(0)]];
+    if (!data) return [0, 0];
+    const xs = data[1].flatMap(c => decode(c).map(q => q.x)), adv = data[0] * K;
+    return [Math.min(...xs) / adv, (adv - Math.max(...xs)) / adv];
+  };
+  const lsb = side(first)[0] * ctx.measureText(first).width, rsb = side(last)[1] * ctx.measureText(last).width;   // at 1000px
+  sp.style.marginLeft = "0px";
+  mega.style.fontSize = "1000px";
+  const ink = sp.getBoundingClientRect().width - lsb - rsb;
+  if (!ink) return;
+  const size = 1000 * mega.clientWidth / ink;
+  mega.style.fontSize = size + "px";
+  sp.style.marginLeft = (-lsb * size / 1000) + "px";
+};
+document.fonts.ready.then(fitMega);
+addEventListener("resize", fitMega);
+$("sections").innerHTML = SECTIONS.map(([title, cps]) =>
+  `<h2>${esc(title)} <span>${cps.length} characters</span></h2><div class="grid">` +
+  cps.map(cp => { const ch = esc(String.fromCodePoint(cp)); return `<button type="button" class="cell" data-cp="${cp}" aria-label="${esc(NAMES[cp] || hex(cp))}"><span class="c">${ch}</span><span class="n">${cp}</span><span class="g">${ch}</span></button>`; }).join("") +
+  `</div>`).join("");
+
+function syncFeatures() {
+  document.body.classList.toggle("is-italic", isItalic);
+  document.body.classList.toggle("is-vf", isVF);
+  $("btnItalic").setAttribute("aria-pressed", String(isItalic));
+  const activeOT = Object.entries(otState).filter(([, v]) => v).map(([k]) => `"${k}" 1`);
+  document.body.style.setProperty("--ot", activeOT.length ? activeOT.join(", ") : "normal");
+  for (const b of $("weights").querySelectorAll("button[data-ot]")) b.setAttribute("aria-pressed", String(!!otState[b.dataset.ot]));
+  const exact = W.find(x => x[0] === weight);
+  const label = (isVF ? `VF ${weight}` : (exact ? exact[1] : String(weight))) + (isItalic ? " Italic" : "");
+  $("title").innerHTML = `Showing <b>${esc(FAMILY)} ${esc(label)}</b>`;
+}
+function setWeight(w, fromVF = false) {
+  weight = w;
+  isVF = fromVF;
+  $("vf").value = w;
+  $("vfo").textContent = fromVF ? `${w} VF` : String(w);
+  document.body.style.setProperty("--w", w);
+  for (const el of document.querySelectorAll(".cell .g, #sample")) el.style.fontWeight = w;
+  $("title").style.fontWeight = w;
+  for (const b of $("weights").querySelectorAll("button[data-w]")) b.setAttribute("aria-pressed", String(!isVF && +b.dataset.w === w));
+  syncFeatures();
+  if (typeof msRender === "function" && window.MEASURE) msRender();
+  const exact = W.find(x => x[0] === w);
+  if (!isVF && exact && location.hash.slice(1) !== exact[1].toLowerCase()) history.replaceState(null, "", "#" + exact[1].toLowerCase());
+}
+function inspect(cp) {
+  current = cp;
+  const ch = String.fromCodePoint(cp);
+  for (const c of document.querySelectorAll(".cell[aria-current]")) c.removeAttribute("aria-current");
+  document.querySelector(`.cell[data-cp="${cp}"]`)?.setAttribute("aria-current", "true");
+  if (typeof msRender === "function" && window.MEASURE) msRender();
+}
+function render() {
+  const t = $("txt").value || " ";
+  const sz = +$("sz").value;
+  $("szo").textContent = sz + " px";
+  $("sample").textContent = t;
+  $("sample").style.fontSize = sz + "px";
+  const lh = +$("lh").value;
+  $("lho").textContent = lh.toFixed(2);
+  $("sample").style.lineHeight = lh;
+  for (const s of $("water").querySelectorAll(".wt")) s.textContent = t;
+}
+
+
+// ---- Ukur: grid, points, corner radii and a live ruler on the shipped outlines ----
+const M = window.MEASURE;
+const msOpt = {grid: true, metrics: true, pts: true, corners: true, ruler: true};
+let rulerPin = null, rulerHover = null;
+const K = 1000 / M.cap;                       // font units -> design units (cap height = 1000)
+const f1 = v => (Math.round(v * 10) / 10).toString();
+const r0 = v => Math.round(v).toString();
+function decode(flat) {                        // TrueType contour -> [{x,y,on}]
+  const p = [];
+  for (let i = 0; i < flat.length; i += 3) p.push({x: flat[i] * K, y: flat[i + 1] * K, on: !!flat[i + 2]});
+  return p;
+}
+function segments(p) {                         // -> list of {a, c (control or null), b}; implied on-points added
+  const n = p.length, segs = [];
+  let s = p.findIndex(q => q.on);
+  let start;
+  if (s < 0) { start = {x: (p[0].x + p[n - 1].x) / 2, y: (p[0].y + p[n - 1].y) / 2, on: true}; s = 0; }
+  else { start = p[s]; s = s + 1; }
+  let cur = start, ctrl = null;
+  for (let k = 0; k < n; k++) {
+    const q = p[(s + k) % n];
+    if (q === start) break;
+    if (q.on) { segs.push({a: cur, c: ctrl, b: q}); cur = q; ctrl = null; }
+    else if (ctrl) { const m = {x: (ctrl.x + q.x) / 2, y: (ctrl.y + q.y) / 2, on: true, implied: true}; segs.push({a: cur, c: ctrl, b: m}); cur = m; ctrl = q; }
+    else ctrl = q;
+  }
+  segs.push({a: cur, c: ctrl, b: start});
+  return segs;
+}
+function flatten(segs) {
+  const pts = [];
+  for (const s of segs) {
+    if (!s.c) { pts.push([s.b.x, s.b.y]); continue; }
+    for (let i = 1; i <= 10; i++) { const t = i / 10, u = 1 - t;
+      pts.push([u * u * s.a.x + 2 * u * t * s.c.x + t * t * s.b.x, u * u * s.a.y + 2 * u * t * s.c.y + t * t * s.b.y]); }
+  }
+  return pts;
+}
+function crossings(polys, horiz, v) {          // ink runs along a horizontal (y = v) or vertical (x = v) line
+  const xs = [];
+  for (const P of polys) for (let i = 0; i < P.length; i++) {
+    const a = P[i], b = P[(i + 1) % P.length];
+    const [a0, a1, b0, b1] = horiz ? [a[1], a[0], b[1], b[0]] : [a[0], a[1], b[0], b[1]];
+    if ((a0 <= v) !== (b0 <= v)) xs.push(a1 + (v - a0) * (b1 - a1) / (b0 - a0));
+  }
+  xs.sort((p, q) => p - q);
+  const runs = [];
+  for (let i = 0; i + 1 < xs.length; i += 2) runs.push([xs[i], xs[i + 1]]);
+  return runs;
+}
+function corners(segsList) {                   // curve runs between two on-curve points; axis-aligned ends = clean corner
+  const out = [];
+  for (const segs of segsList) {
+    let i = 0;
+    const n = segs.length;
+    // group consecutive curve segments joined at implied points
+    const runs = []; let run = null;
+    for (const s of segs) {
+      if (s.c) { if (run && run.at === s.a) run.segs.push(s); else { run = {segs: [s]}; runs.push(run); } run.at = s.b.implied ? s.b : null; }
+      else run = null;
+    }
+    for (const r of runs) {
+      const A = r.segs[0].a, B = r.segs[r.segs.length - 1].b, c0 = r.segs[0].c, c1 = r.segs[r.segs.length - 1].c;
+      const ax = Math.abs(c0.x - A.x) < 0.6 || Math.abs(c0.y - A.y) < 0.6;
+      const bx = Math.abs(c1.x - B.x) < 0.6 || Math.abs(c1.y - B.y) < 0.6;
+      const perp = (Math.abs(c0.x - A.x) < 0.6) !== (Math.abs(c1.x - B.x) < 0.6);
+      const mid = r.segs[Math.floor(r.segs.length / 2)];
+      const t = r.segs.length % 2 ? 0.5 : 0, u = 1 - t;
+      const mp = r.segs.length % 2 ? {x: u * u * mid.a.x + 2 * u * t * mid.c.x + t * t * mid.b.x, y: u * u * mid.a.y + 2 * u * t * mid.c.y + t * t * mid.b.y} : mid.a;
+      // a "joint": one end is a clean corner end, the other is where a straight stroke cuts into the arc
+      const prevLine = segs.find(s => s.b === A && !s.c), nextLine = segs.find(s => s.a === B && !s.c);
+      const joint = !(ax && bx && perp) && ((ax && nextLine) || (bx && prevLine));
+      out.push({A, B, rx: Math.abs(B.x - A.x), ry: Math.abs(B.y - A.y), clean: ax && bx && perp, joint, mp});
+    }
+  }
+  return out;
+}
+function area(P) { let a = 0; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; }
+function msRender() {
+  const wname = nearestWName(weight);
+  const gname = M.cmap[current];
+  const ch = String.fromCodePoint(current);
+  $("mname").textContent = ch; $("mw").textContent = "· " + wname;
+  const svg = $("msvg");
+  if (!gname || !M.weights[wname][gname]) { svg.innerHTML = ""; $("mside").innerHTML = "<p class='hint'>No data.</p>"; return; }
+  const [advU, conts] = M.weights[wname][gname];
+  const adv = advU * K;
+  const pts = conts.map(decode), segsList = pts.map(segments), polys = segsList.map(flatten);
+  const asc = M.asc * K, desc = M.desc * K;
+  const x0 = -160, x1 = Math.max(adv, 600) + 160, yTop = asc + 60, yBot = desc - 60;
+  svg.setAttribute("viewBox", `${x0} ${-yTop} ${x1 - x0} ${yTop - yBot}`);
+  const S = (x1 - x0) / (svg.clientWidth || 900);   // design units per screen pixel
+  const px = v => v * S;
+  const ink = getComputedStyle(document.body).getPropertyValue("color");
+  const mute = getComputedStyle($("mside")).getPropertyValue("--mute") || "#999";
+  let g = "";
+  if (msOpt.grid) {
+    for (let x = Math.ceil(x0 / 50) * 50; x <= x1; x += 50) g += `<line x1="${x}" y1="${-yTop}" x2="${x}" y2="${-yBot}" stroke="var(--rule)" stroke-width="${px(x % 250 ? .5 : 1)}" opacity="${x % 250 ? .55 : 1}"/>`;
+    for (let y = Math.ceil(yBot / 50) * 50; y <= yTop; y += 50) g += `<line x1="${x0}" y1="${-y}" x2="${x1}" y2="${-y}" stroke="var(--rule)" stroke-width="${px(y % 250 ? .5 : 1)}" opacity="${y % 250 ? .55 : 1}"/>`;
+    for (let x = 0; x <= x1; x += 250) g += `<text x="${x + px(3)}" y="${-yBot - px(4)}" font-size="${px(10)}" fill="var(--mute)">${x}</text>`;
+    for (let y = Math.ceil(yBot / 250) * 250; y <= yTop; y += 250) g += `<text x="${x0 + px(3)}" y="${-y - px(3)}" font-size="${px(10)}" fill="var(--mute)">${y}</text>`;
+  }
+  if (msOpt.metrics) {
+    const lines = [[0, "baseline 0"], [1000, "cap height 1000"], [500, "middle 500"], [asc, "ascender " + r0(asc)], [desc, "descender " + r0(desc)]];
+    for (const [y, l] of lines) g += `<line x1="${x0}" y1="${-y}" x2="${x1}" y2="${-y}" stroke="var(--metric)" stroke-width="${px(1)}" ${y === 500 ? `stroke-dasharray="${px(4)} ${px(4)}"` : ""}/><text x="${x1 - px(6)}" y="${-y - px(4)}" text-anchor="end" font-size="${px(11)}" fill="var(--metric)">${l}</text>`;
+    for (const x of [0, adv]) g += `<line x1="${x}" y1="${-yTop}" x2="${x}" y2="${-yBot}" stroke="var(--metric)" stroke-width="${px(1)}"/>`;
+    g += `<text x="${adv + px(4)}" y="${-yTop + px(14)}" font-size="${px(11)}" fill="var(--metric)">advance ${r0(adv)}</text>`;
+  }
+  const d = segsList.map(segs => "M" + f1(segs[segs.length - 1].b.x) + " " + f1(-segs[segs.length - 1].b.y) + segs.map(s => s.c ? `Q${f1(s.c.x)} ${f1(-s.c.y)} ${f1(s.b.x)} ${f1(-s.b.y)}` : `L${f1(s.b.x)} ${f1(-s.b.y)}`).join("") + "Z").join("");
+  g += `<path d="${d}" fill="currentColor" fill-opacity="${msOpt.pts ? .16 : .9}" stroke="currentColor" stroke-width="${px(1.2)}"/>`;
+  const cs = corners(segsList);
+  if (msOpt.corners) for (const c of cs) {
+    const col = c.clean ? "var(--ink)" : c.joint ? "var(--mute)" : "var(--accent)";
+    // ellipse centre of a clean corner: the corner point opposite the curve
+    if (c.clean) {
+      const cx = Math.abs(c.A.x - c.mp.x) > Math.abs(c.B.x - c.mp.x) ? c.A.x : c.B.x;
+      const cy = Math.abs(c.A.y - c.mp.y) > Math.abs(c.B.y - c.mp.y) ? c.A.y : c.B.y;
+      g += `<path d="M${f1(c.A.x)} ${f1(-c.A.y)}L${f1(cx)} ${f1(-cy)}L${f1(c.B.x)} ${f1(-c.B.y)}" fill="none" stroke="${col}" stroke-width="${px(1)}" stroke-dasharray="${px(3)} ${px(3)}"/>`;
+    }
+    g += `<text x="${f1(c.mp.x)}" y="${f1(-c.mp.y)}" dy="${px(-6)}" text-anchor="middle" font-size="${px(11)}" font-weight="600" fill="${col}" paint-order="stroke" stroke="var(--cell)" stroke-width="${px(3)}">${r0(c.rx)}×${r0(c.ry)}</text>`;
+  }
+  if (msOpt.pts) for (const P of pts) {
+    for (let i = 0; i < P.length; i++) {
+      const q = P[i];
+      if (!q.on) { for (const nb of [P[(i + P.length - 1) % P.length], P[(i + 1) % P.length]]) g += `<line x1="${f1(q.x)}" y1="${f1(-q.y)}" x2="${f1(nb.x)}" y2="${f1(-nb.y)}" stroke="var(--mute)" stroke-width="${px(.8)}"/>`; }
+    }
+    for (const q of P) g += q.on ? `<rect x="${f1(q.x - px(3.5))}" y="${f1(-q.y - px(3.5))}" width="${px(7)}" height="${px(7)}" fill="var(--cell)" stroke="currentColor" stroke-width="${px(1.3)}"/>` : `<circle cx="${f1(q.x)}" cy="${f1(-q.y)}" r="${px(3)}" fill="var(--cell)" stroke="var(--mute)" stroke-width="${px(1.2)}"/>`;
+  }
+  // ruler: ink runs and gaps along a horizontal and a vertical line
+  const allx = polys.flat().map(p => p[0]), ally = polys.flat().map(p => p[1]);
+  const bb = allx.length ? [Math.min(...allx), Math.min(...ally), Math.max(...allx), Math.max(...ally)] : [0, 0, adv, 1000];
+  const R = rulerHover || rulerPin || {x: (bb[0] + bb[2]) / 2, y: 500};
+  if (msOpt.ruler && polys.length) {
+    const hr = crossings(polys, true, R.y + 0.01), vr = crossings(polys, false, R.x + 0.01);
+    const dim = (a, b, horiz, at, label, col, dash) => {
+      const [X1, Y1, X2, Y2] = horiz ? [a, -at, b, -at] : [at, -a, at, -b];
+      let t = `<line x1="${f1(X1)}" y1="${f1(Y1)}" x2="${f1(X2)}" y2="${f1(Y2)}" stroke="${col}" stroke-width="${px(1.5)}" ${dash ? `stroke-dasharray="${px(4)} ${px(3)}"` : ""}/>`;
+      for (const [X, Y] of [[X1, Y1], [X2, Y2]]) t += horiz ? `<line x1="${f1(X)}" y1="${f1(Y - px(6))}" x2="${f1(X)}" y2="${f1(Y + px(6))}" stroke="${col}" stroke-width="${px(1.5)}"/>` : `<line x1="${f1(X - px(6))}" y1="${f1(Y)}" x2="${f1(X + px(6))}" y2="${f1(Y)}" stroke="${col}" stroke-width="${px(1.5)}"/>`;
+      const mx = (X1 + X2) / 2, my = (Y1 + Y2) / 2;
+      t += `<text x="${f1(mx + (horiz ? 0 : px(8)))}" y="${f1(my + (horiz ? px(-7) : px(4)))}" text-anchor="${horiz ? "middle" : "start"}" font-size="${px(12)}" font-weight="600" fill="${col}" paint-order="stroke" stroke="var(--cell)" stroke-width="${px(3)}">${label}</text>`;
+      return t;
+    };
+    g += `<line x1="${x0}" y1="${f1(-R.y)}" x2="${x1}" y2="${f1(-R.y)}" stroke="var(--accent)" stroke-width="${px(.8)}" opacity=".6"/><line x1="${f1(R.x)}" y1="${-yTop}" x2="${f1(R.x)}" y2="${-yBot}" stroke="var(--accent)" stroke-width="${px(.8)}" opacity=".6"/>`;
+    hr.forEach(([a, b], i) => { g += dim(a, b, true, R.y, f1(b - a), "var(--accent)"); if (i) g += dim(hr[i - 1][1], a, true, R.y, f1(a - hr[i - 1][1]), "var(--ink)", true); });
+    vr.forEach(([a, b], i) => { g += dim(a, b, false, R.x, f1(b - a), "var(--accent)"); if (i) g += dim(vr[i - 1][1], a, false, R.x, f1(a - vr[i - 1][1]), "var(--ink)", true); });
+    g += `<text x="${x0 + px(6)}" y="${-yTop + px(14)}" font-size="${px(11)}" fill="var(--accent)">ruler at y ${r0(R.y)} · x ${r0(R.x)}${rulerPin ? " (pinned, click again to release)" : " (click to pin)"}</text>`;
+  }
+  svg.innerHTML = g;
+  // side panel
+  const rules = M.rules[wname], C = M.consts;
+  const pr = v => Array.isArray(v) ? v.map(r0).join(" × ") : r0(v);
+  const outer = polys.map(area).map(a => a < 0);   // TrueType: outer contours run clockwise (negative area in y-up)
+  const groups = {};
+  for (const c of cs) { const k = (c.clean ? "" : c.joint ? "~ " : "! ") + r0(c.rx) + "×" + r0(c.ry); groups[k] = (groups[k] || 0) + 1; }
+  const nPts = pts.reduce((a, P) => a + P.length, 0);
+  const bad = cs.filter(c => !c.clean && !c.joint).length, joints = cs.filter(c => c.joint).length;
+  const built = M.constructed.includes(gname);
+  if (typeof ALLCP !== "undefined") {
+    const i = ALLCP.indexOf(current), nb = d => String.fromCodePoint(ALLCP[(i + d + ALLCP.length) % ALLCP.length]);
+    $("mprevG").textContent = nb(-1); $("mnextG").textContent = nb(1);
+  }
+  $("mside").innerHTML = `
+    <div class="gh"><div class="gl">${esc(ch)}</div><div class="gi"><b>${esc(NAMES[current] || gname)}</b><span>${hex(current)} · ${esc(gname)}</span><span><i>${esc(wname)}</i> · ADVANCE ${r0(adv)} · ${pts.length} CONTOURS · ${nPts} POINTS</span></div></div>
+    <div class="grp"><h4>Glyph</h4><table>
+      <tr><td>Name</td><td>${esc(gname)}</td></tr>
+      <tr><td>Built from</td><td>${built ? "construction rules" : "<span class='warn'>legacy outline</span>"}</td></tr>
+      <tr><td>Advance</td><td>${r0(adv)}</td></tr>
+      <tr><td>LSB / RSB</td><td>${allx.length ? r0(bb[0]) + " / " + r0(adv - bb[2]) : "–"}</td></tr>
+      <tr><td>Ink width</td><td>${allx.length ? r0(bb[2] - bb[0]) : "–"}</td></tr>
+      <tr><td>Contours · points</td><td>${pts.length} · ${nPts}</td></tr>
+      <tr><td>Clean corners</td><td class="ok">${cs.filter(c => c.clean).length}</td></tr>
+      <tr><td>Stroke-to-arc joins</td><td>${joints}</td></tr>
+      <tr><td>Unclean curves</td><td class="${bad ? "warn" : "ok"}">${bad ? bad : "0 ✓"}</td></tr>
+    </table>
+    <h4 style="margin-top:28px">Corner radii in this glyph</h4><table>${Object.entries(groups).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<tr><td class="${k.startsWith("!") ? "warn" : ""}">${k.startsWith("!") ? "unclean " + k.slice(2) : k.startsWith("~") ? "join " + k.slice(2) : k}</td><td>${n}×</td></tr>`).join("") || "<tr><td>no curves</td><td></td></tr>"}</table></div>
+    <div class="grp"><h4>Rules · ${esc(wname)}</h4><table>
+      <tr><td>Vertical stem V</td><td>${pr(rules.V)}</td></tr>
+      <tr><td>Horizontal bar H</td><td>${pr(rules.H)}</td></tr>
+      <tr><td>Outer corner, round letters</td><td>${pr(rules.ro)}</td></tr>
+      <tr><td>Outer corner, bowls B P R</td><td>${pr(rules.rb)}</td></tr>
+      <tr><td>Outer corner, figures</td><td>${pr(rules.rf)}</td></tr>
+      <tr><td>Counter corner (round)</td><td>${pr(rules.ri)}</td></tr>
+      <tr><td>Counter corner (bowl / figure)</td><td>${pr(rules.ri_b || rules.ri_s)} / ${pr(rules.ri_f || rules.ri_s)}</td></tr>
+      <tr><td>Middle bar E F H A</td><td>${pr(rules.hm)}</td></tr>
+      <tr><td>Squareness outer / counter</td><td>${C.K_OUT} / ${rules.ki ?? C.K_IN}</td></tr>
+    </table></div>
+    <p class="hint">Units: cap height = 1000. White = clean corner (one whole arc, both ends straight, rx×ry). Grey = a join, where a straight stroke runs into an arc (the tail of Q, the leg of R). Red = an unclean curve. Red ruler = ink thickness on the ruler line; dashed white = gaps.</p>`;
+}
+function msPoint(e) {
+  const svg = $("msvg"), pt = svg.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+  return {x: q.x, y: -q.y};
+}
+$("msvg").addEventListener("pointermove", e => { if (!rulerPin) { rulerHover = msPoint(e); msRender(); } });
+$("msvg").addEventListener("pointerleave", () => { rulerHover = null; msRender(); });
+$("msvg").addEventListener("click", e => { rulerPin = rulerPin ? null : msPoint(e); rulerHover = null; msRender(); });
+$("ms").querySelector(".hd").addEventListener("change", e => { const t = e.target.dataset.t; if (t) { msOpt[t] = e.target.checked; msRender(); } });
+var ALLCP = SECTIONS.flatMap(s => s[1]);   // var: read by msRender before this line runs
+const step = d => { const i = ALLCP.indexOf(current); inspect(ALLCP[(i + d + ALLCP.length) % ALLCP.length]); };
+$("mprev").addEventListener("click", () => step(-1));
+$("mnext").addEventListener("click", () => step(1));
+new ResizeObserver(() => msRender()).observe($("msvg"));
+
+// construction drawing: a word from the shipped outlines, with points, handles and coordinates
+function drawConstruction(svg, text, wname, labels = true) {
+  const gap = 40, pad = 70;
+  let x = 0, g = "", dots = "", txt = "";
+  const lbl = (px, py, up) => { if (labels) txt += `<text x="${f1(px)}" y="${f1(-py + (up ? -22 : 40))}" text-anchor="middle">${r0(px - ox)}, ${r0(py)}</text>`; };
+  let ox = 0;
+  for (const ch of text) {
+    const gname = M.cmap[ch.codePointAt(0)], data = gname && M.weights[wname][gname];
+    if (!data) { x += 400; continue; }
+    const [advU, conts] = data, adv = advU * K;
+    ox = x;
+    const pts = conts.map(c => decode(c).map(q => ({x: q.x + x, y: q.y, on: q.on})));
+    const d = pts.map(segments).map(segs => "M" + f1(segs[segs.length - 1].b.x) + " " + f1(-segs[segs.length - 1].b.y) + segs.map(s => s.c ? `Q${f1(s.c.x)} ${f1(-s.c.y)} ${f1(s.b.x)} ${f1(-s.b.y)}` : `L${f1(s.b.x)} ${f1(-s.b.y)}`).join("") + "Z").join("");
+    g += `<path d="${d}" fill="#ffffff" fill-opacity=".07" stroke="var(--accent)" stroke-width="3" fill-rule="nonzero"/>`;
+    for (const P of pts) P.forEach((q, i) => {
+      if (q.on) { dots += `<rect x="${f1(q.x - 9)}" y="${f1(-q.y - 9)}" width="18" height="18" fill="var(--accent)"/>`; lbl(q.x, q.y, q.y >= 500); }
+      else {
+        for (const nb of [P[(i + P.length - 1) % P.length], P[(i + 1) % P.length]]) dots += `<line x1="${f1(q.x)}" y1="${f1(-q.y)}" x2="${f1(nb.x)}" y2="${f1(-nb.y)}" stroke="var(--accent)" stroke-width="2"/>`;
+        dots += `<circle cx="${f1(q.x)}" cy="${f1(-q.y)}" r="8" fill="var(--accent)"/>`;
+      }
+    });
+    x += adv + gap;
+  }
+  const w = x - gap;
+  svg.setAttribute("viewBox", `${-pad} ${-1000 - pad - 40} ${w + 2 * pad} ${1000 + 2 * pad + 80}`);
+  svg.innerHTML = g + dots + `<g font-family="ui-monospace,Menlo,monospace" font-size="26" fill="var(--mute)">${txt}</g>`;
+}
+drawConstruction($("consFree"), "FREE", "Bold", false);
+
+
+$("weights").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.w) setWeight(+b.dataset.w, false);
+  else if (b.dataset.feat === "italic") { isItalic = !isItalic; syncFeatures(); }
+  else if (b.dataset.ot) {
+    const k = b.dataset.ot;
+    otState[k] = !otState[k];
+    if (k === "zero" && otState.zero) otState.ss01 = false;
+    if (k === "ss01" && otState.ss01) otState.zero = false;
+    if (k === "sups" && otState.sups) otState.subs = false;
+    if (k === "subs" && otState.subs) otState.sups = false;
+    syncFeatures();
+  }
+});
+$("presets").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  $("txt").value = b.dataset.p;
+  if ("ot" in b.dataset) {
+    for (const k of Object.keys(otState)) otState[k] = false;
+    for (const k of b.dataset.ot.split(",")) if (k in otState) otState[k] = true;
+    syncFeatures();
+  }
+  render();
+});
+$("vf").addEventListener("input", () => setWeight(+$("vf").value, true));
+$("sections").addEventListener("click", e => { const c = e.target.closest(".cell"); if (c) { inspect(+c.dataset.cp); $("measure").scrollIntoView({behavior: "smooth"}); } });
+$("txt").addEventListener("input", render);
+$("sz").addEventListener("input", render);
+$("lh").addEventListener("input", render);
+const QS = new URLSearchParams(location.search);
+if (QS.get("italic") === "1") isItalic = true;
+for (const k of Object.keys(otState)) if (QS.get(k) === "1") otState[k] = true;
+const qms = QS.get("ms");
+const fromHash = () => { const h = location.hash.slice(1).toLowerCase(); const f = W.find(x => x[1].toLowerCase() === h); setWeight(f ? f[0] : weight); };
+window.addEventListener("hashchange", fromHash);
+if (matchMedia("(max-width:600px)").matches) $("sz").value = 30;
+render(); inspect(+(QS.get("cp") || current)); fromHash();
+if (QS.get("vf")) setWeight(Math.max(100, Math.min(900, +QS.get("vf") || 700)), true);
+if (qms) $("ms").scrollIntoView();
+}
+
+// download count: the real total from GitHub Release assets (archive zips are not counted by GitHub)
+(async () => {
+  try {
+    const KEY = "elevaze-dl", hit = JSON.parse(sessionStorage.getItem(KEY) || "null");
+    let n = hit && Date.now() - hit.t < 6e5 ? hit.n : null;
+    if (n === null) {
+      const r = await fetch("https://api.github.com/repos/ethze/elevaze/releases?per_page=100");
+      if (!r.ok) return;
+      n = (await r.json()).reduce((a, rel) => a + rel.assets.reduce((b, x) => b + x.download_count, 0), 0);
+      sessionStorage.setItem(KEY, JSON.stringify({ n, t: Date.now() }));
+    }
+    if (n > 0) $("dlcount").textContent = "[\u2193" + n.toLocaleString("en-US").replace(/,/g, "") + "]";
+  } catch (e) { /* offline or rate-limited: show the button without a count */ }
+})();
+</script>
+</body>
+</html>

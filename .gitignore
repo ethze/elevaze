@@ -1,0 +1,19 @@
+# Python & environment
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Local-only material, never published
+ref/
+preview/ref-local/
+FIND/
+HANDOFF.md
+ROADMAP.md
+discuse.md
+*:Zone.Identifier
+*.Zone.Identifier
+
+# Temporary outputs
+/tmp/
+*.tmp
